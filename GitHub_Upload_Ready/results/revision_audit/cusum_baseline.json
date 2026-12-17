@@ -1,0 +1,2400 @@
+{
+  "protocol": {
+    "primary_key": "packet_rate_untrimmed_mad_unbounded",
+    "update_rate": "gnss_packet_epochs_only",
+    "calibration_window_indices": [
+      40,
+      140
+    ],
+    "calibration_window_time_s": [
+      4.95,
+      9.9
+    ],
+    "search_grid": {
+      "k_grid": [
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        16.0,
+        20.0,
+        30.0,
+        50.0
+      ],
+      "h_grid": [
+        1.0,
+        2.0,
+        4.0,
+        6.0,
+        8.0,
+        12.0,
+        18.0,
+        25.0,
+        35.0,
+        50.0,
+        75.0,
+        100.0,
+        150.0,
+        220.0,
+        320.0,
+        500.0,
+        800.0,
+        1200.0,
+        2000.0
+      ]
+    }
+  },
+  "ev": {
+    "low_far_op": {
+      "k_ref": 30.0,
+      "h": 100.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 0.45247072831911095,
+        "fp_windows": 342,
+        "clean_windows": 75585,
+        "fa_episodes": 5,
+        "detected": 19,
+        "total_attacks": 67,
+        "recall_pct": 28.35820895522388,
+        "event_f1": 0.41758241758241754,
+        "mean_ttd_s": 0.3236842105263158,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 0.25011174193793806,
+        "fp_windows": 263,
+        "clean_windows": 105153,
+        "fa_episodes": 5,
+        "detected": 16,
+        "total_attacks": 95,
+        "recall_pct": 16.842105263157894,
+        "event_f1": 0.27586206896551724,
+        "mean_ttd_s": 2.2750000000000004,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": false,
+        "live_ttd_s": null
+      }
+    },
+    "matched_2p5_op": {
+      "k_ref": 30.0,
+      "h": 8.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 2.3007210425348945,
+        "fp_windows": 1739,
+        "clean_windows": 75585,
+        "fa_episodes": 38,
+        "detected": 36,
+        "total_attacks": 67,
+        "recall_pct": 53.73134328358209,
+        "event_f1": 0.5106382978723404,
+        "mean_ttd_s": 7.694444444444445,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 1.8458817152149725,
+        "fp_windows": 1941,
+        "clean_windows": 105153,
+        "fa_episodes": 60,
+        "detected": 42,
+        "total_attacks": 95,
+        "recall_pct": 44.21052631578947,
+        "event_f1": 0.4263959390862944,
+        "mean_ttd_s": 6.07261904761905,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": false,
+        "live_ttd_s": null
+      }
+    },
+    "best_f1_op": {
+      "k_ref": 0.75,
+      "h": 50.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 68.53211616061388,
+        "fp_windows": 51800,
+        "clean_windows": 75585,
+        "fa_episodes": 61,
+        "detected": 53,
+        "total_attacks": 67,
+        "recall_pct": 79.1044776119403,
+        "event_f1": 0.585635359116022,
+        "mean_ttd_s": 1.8339622641509434,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 63.122307494793304,
+        "fp_windows": 66375,
+        "clean_windows": 105153,
+        "fa_episodes": 95,
+        "detected": 72,
+        "total_attacks": 95,
+        "recall_pct": 75.78947368421053,
+        "event_f1": 0.549618320610687,
+        "mean_ttd_s": 2.956944444444444,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": true,
+        "live_ttd_s": 9.05
+      }
+    }
+  },
+  "rkin": {
+    "low_far_op": {
+      "k_ref": 30.0,
+      "h": 220.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 0.2672487927498842,
+        "fp_windows": 202,
+        "clean_windows": 75585,
+        "fa_episodes": 5,
+        "detected": 8,
+        "total_attacks": 67,
+        "recall_pct": 11.940298507462686,
+        "event_f1": 0.19999999999999998,
+        "mean_ttd_s": 0.7000000000000001,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 0.1074624594638289,
+        "fp_windows": 113,
+        "clean_windows": 105153,
+        "fa_episodes": 3,
+        "detected": 3,
+        "total_attacks": 95,
+        "recall_pct": 3.1578947368421053,
+        "event_f1": 0.05940594059405941,
+        "mean_ttd_s": 0.3166666666666667,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": false,
+        "live_ttd_s": null
+      }
+    },
+    "matched_2p5_op": {
+      "k_ref": 30.0,
+      "h": 12.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 2.3748098167625855,
+        "fp_windows": 1795,
+        "clean_windows": 75585,
+        "fa_episodes": 42,
+        "detected": 36,
+        "total_attacks": 67,
+        "recall_pct": 53.73134328358209,
+        "event_f1": 0.496551724137931,
+        "mean_ttd_s": 7.094444444444446,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 1.201106958431999,
+        "fp_windows": 1263,
+        "clean_windows": 105153,
+        "fa_episodes": 40,
+        "detected": 40,
+        "total_attacks": 95,
+        "recall_pct": 42.10526315789473,
+        "event_f1": 0.45714285714285713,
+        "mean_ttd_s": 6.871250000000001,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": false,
+        "live_ttd_s": null
+      }
+    },
+    "best_f1_op": {
+      "k_ref": 0.75,
+      "h": 8.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 74.23562876232057,
+        "fp_windows": 56111,
+        "clean_windows": 75585,
+        "fa_episodes": 77,
+        "detected": 60,
+        "total_attacks": 67,
+        "recall_pct": 89.55223880597015,
+        "event_f1": 0.5882352941176471,
+        "mean_ttd_s": 2.723333333333334,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 67.27625460043936,
+        "fp_windows": 70743,
+        "clean_windows": 105153,
+        "fa_episodes": 106,
+        "detected": 80,
+        "total_attacks": 95,
+        "recall_pct": 84.21052631578947,
+        "event_f1": 0.5693950177935942,
+        "mean_ttd_s": 2.000625,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": true,
+        "live_ttd_s": 1.05
+      }
+    }
+  },
+  "c15": {
+    "low_far_op": {
+      "k_ref": 30.0,
+      "h": 18.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 0.49480717073493413,
+        "fp_windows": 374,
+        "clean_windows": 75585,
+        "fa_episodes": 5,
+        "detected": 4,
+        "total_attacks": 67,
+        "recall_pct": 5.970149253731343,
+        "event_f1": 0.10526315789473685,
+        "mean_ttd_s": 0.75,
+        "med_ttd_s": 0.65
+      },
+      "blind_test": {
+        "far_pct": 0.09605051686590016,
+        "fp_windows": 101,
+        "clean_windows": 105153,
+        "fa_episodes": 2,
+        "detected": 2,
+        "total_attacks": 95,
+        "recall_pct": 2.1052631578947367,
+        "event_f1": 0.04040404040404041,
+        "mean_ttd_s": 1.4500000000000002,
+        "med_ttd_s": 1.4500000000000002
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": false,
+        "live_ttd_s": null
+      }
+    },
+    "matched_2p5_op": {
+      "k_ref": 20.0,
+      "h": 6.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 2.11020705166369,
+        "fp_windows": 1595,
+        "clean_windows": 75585,
+        "fa_episodes": 33,
+        "detected": 14,
+        "total_attacks": 67,
+        "recall_pct": 20.8955223880597,
+        "event_f1": 0.24561403508771934,
+        "mean_ttd_s": 9.267857142857142,
+        "med_ttd_s": 0.65
+      },
+      "blind_test": {
+        "far_pct": 0.43745779958726805,
+        "fp_windows": 460,
+        "clean_windows": 105153,
+        "fa_episodes": 9,
+        "detected": 10,
+        "total_attacks": 95,
+        "recall_pct": 10.526315789473683,
+        "event_f1": 0.17543859649122806,
+        "mean_ttd_s": 7.470000000000001,
+        "med_ttd_s": 2.8500000000000005
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": false,
+        "live_ttd_s": null
+      }
+    },
+    "best_f1_op": {
+      "k_ref": 0.5,
+      "h": 6.0,
+      "interior_point": true,
+      "calib_mode": "untrimmed_mad",
+      "unbounded": true,
+      "val": {
+        "far_pct": 73.4828338956142,
+        "fp_windows": 55542,
+        "clean_windows": 75585,
+        "fa_episodes": 74,
+        "detected": 59,
+        "total_attacks": 67,
+        "recall_pct": 88.05970149253731,
+        "event_f1": 0.59,
+        "mean_ttd_s": 2.147457627118644,
+        "med_ttd_s": 0.05
+      },
+      "blind_test": {
+        "far_pct": 66.40133900126483,
+        "fp_windows": 69823,
+        "clean_windows": 105153,
+        "fa_episodes": 113,
+        "detected": 78,
+        "total_attacks": 95,
+        "recall_pct": 82.10526315789474,
+        "event_f1": 0.5454545454545454,
+        "mean_ttd_s": 2.4198717948717956,
+        "med_ttd_s": 0.05
+      },
+      "physical_dataport": {
+        "pre_attack_far_pct": 0.0,
+        "pre_attack_fp_win": 0,
+        "benign_far_pct": 0.0,
+        "benign_fp_win": 0,
+        "benign_ep": 0,
+        "combined_far_pct": 0.0,
+        "combined_fp_win": 0,
+        "pre_ep": 0,
+        "live_detected": true,
+        "live_ttd_s": 2.0500000000000003
+      }
+    }
+  },
+  "calibration_comparison": {
+    "packet_rate_untrimmed_mad_unbounded": {
+      "ev": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 100.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 0.45247072831911095,
+            "fp_windows": 342,
+            "clean_windows": 75585,
+            "fa_episodes": 5,
+            "detected": 19,
+            "total_attacks": 67,
+            "recall_pct": 28.35820895522388,
+            "event_f1": 0.41758241758241754,
+            "mean_ttd_s": 0.3236842105263158,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.25011174193793806,
+            "fp_windows": 263,
+            "clean_windows": 105153,
+            "fa_episodes": 5,
+            "detected": 16,
+            "total_attacks": 95,
+            "recall_pct": 16.842105263157894,
+            "event_f1": 0.27586206896551724,
+            "mean_ttd_s": 2.2750000000000004,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 30.0,
+          "h": 8.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 2.3007210425348945,
+            "fp_windows": 1739,
+            "clean_windows": 75585,
+            "fa_episodes": 38,
+            "detected": 36,
+            "total_attacks": 67,
+            "recall_pct": 53.73134328358209,
+            "event_f1": 0.5106382978723404,
+            "mean_ttd_s": 7.694444444444445,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 1.8458817152149725,
+            "fp_windows": 1941,
+            "clean_windows": 105153,
+            "fa_episodes": 60,
+            "detected": 42,
+            "total_attacks": 95,
+            "recall_pct": 44.21052631578947,
+            "event_f1": 0.4263959390862944,
+            "mean_ttd_s": 6.07261904761905,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.75,
+          "h": 50.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 68.53211616061388,
+            "fp_windows": 51800,
+            "clean_windows": 75585,
+            "fa_episodes": 61,
+            "detected": 53,
+            "total_attacks": 67,
+            "recall_pct": 79.1044776119403,
+            "event_f1": 0.585635359116022,
+            "mean_ttd_s": 1.8339622641509434,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 63.122307494793304,
+            "fp_windows": 66375,
+            "clean_windows": 105153,
+            "fa_episodes": 95,
+            "detected": 72,
+            "total_attacks": 95,
+            "recall_pct": 75.78947368421053,
+            "event_f1": 0.549618320610687,
+            "mean_ttd_s": 2.956944444444444,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 9.05
+          }
+        }
+      },
+      "rkin": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 220.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 0.2672487927498842,
+            "fp_windows": 202,
+            "clean_windows": 75585,
+            "fa_episodes": 5,
+            "detected": 8,
+            "total_attacks": 67,
+            "recall_pct": 11.940298507462686,
+            "event_f1": 0.19999999999999998,
+            "mean_ttd_s": 0.7000000000000001,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.1074624594638289,
+            "fp_windows": 113,
+            "clean_windows": 105153,
+            "fa_episodes": 3,
+            "detected": 3,
+            "total_attacks": 95,
+            "recall_pct": 3.1578947368421053,
+            "event_f1": 0.05940594059405941,
+            "mean_ttd_s": 0.3166666666666667,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 30.0,
+          "h": 12.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 2.3748098167625855,
+            "fp_windows": 1795,
+            "clean_windows": 75585,
+            "fa_episodes": 42,
+            "detected": 36,
+            "total_attacks": 67,
+            "recall_pct": 53.73134328358209,
+            "event_f1": 0.496551724137931,
+            "mean_ttd_s": 7.094444444444446,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 1.201106958431999,
+            "fp_windows": 1263,
+            "clean_windows": 105153,
+            "fa_episodes": 40,
+            "detected": 40,
+            "total_attacks": 95,
+            "recall_pct": 42.10526315789473,
+            "event_f1": 0.45714285714285713,
+            "mean_ttd_s": 6.871250000000001,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.75,
+          "h": 8.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 74.23562876232057,
+            "fp_windows": 56111,
+            "clean_windows": 75585,
+            "fa_episodes": 77,
+            "detected": 60,
+            "total_attacks": 67,
+            "recall_pct": 89.55223880597015,
+            "event_f1": 0.5882352941176471,
+            "mean_ttd_s": 2.723333333333334,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 67.27625460043936,
+            "fp_windows": 70743,
+            "clean_windows": 105153,
+            "fa_episodes": 106,
+            "detected": 80,
+            "total_attacks": 95,
+            "recall_pct": 84.21052631578947,
+            "event_f1": 0.5693950177935942,
+            "mean_ttd_s": 2.000625,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        }
+      },
+      "c15": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 18.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 0.49480717073493413,
+            "fp_windows": 374,
+            "clean_windows": 75585,
+            "fa_episodes": 5,
+            "detected": 4,
+            "total_attacks": 67,
+            "recall_pct": 5.970149253731343,
+            "event_f1": 0.10526315789473685,
+            "mean_ttd_s": 0.75,
+            "med_ttd_s": 0.65
+          },
+          "blind_test": {
+            "far_pct": 0.09605051686590016,
+            "fp_windows": 101,
+            "clean_windows": 105153,
+            "fa_episodes": 2,
+            "detected": 2,
+            "total_attacks": 95,
+            "recall_pct": 2.1052631578947367,
+            "event_f1": 0.04040404040404041,
+            "mean_ttd_s": 1.4500000000000002,
+            "med_ttd_s": 1.4500000000000002
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 20.0,
+          "h": 6.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 2.11020705166369,
+            "fp_windows": 1595,
+            "clean_windows": 75585,
+            "fa_episodes": 33,
+            "detected": 14,
+            "total_attacks": 67,
+            "recall_pct": 20.8955223880597,
+            "event_f1": 0.24561403508771934,
+            "mean_ttd_s": 9.267857142857142,
+            "med_ttd_s": 0.65
+          },
+          "blind_test": {
+            "far_pct": 0.43745779958726805,
+            "fp_windows": 460,
+            "clean_windows": 105153,
+            "fa_episodes": 9,
+            "detected": 10,
+            "total_attacks": 95,
+            "recall_pct": 10.526315789473683,
+            "event_f1": 0.17543859649122806,
+            "mean_ttd_s": 7.470000000000001,
+            "med_ttd_s": 2.8500000000000005
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.5,
+          "h": 6.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 73.4828338956142,
+            "fp_windows": 55542,
+            "clean_windows": 75585,
+            "fa_episodes": 74,
+            "detected": 59,
+            "total_attacks": 67,
+            "recall_pct": 88.05970149253731,
+            "event_f1": 0.59,
+            "mean_ttd_s": 2.147457627118644,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 66.40133900126483,
+            "fp_windows": 69823,
+            "clean_windows": 105153,
+            "fa_episodes": 113,
+            "detected": 78,
+            "total_attacks": 95,
+            "recall_pct": 82.10526315789474,
+            "event_f1": 0.5454545454545454,
+            "mean_ttd_s": 2.4198717948717956,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 2.0500000000000003
+          }
+        }
+      }
+    },
+    "packet_rate_q75_mad_unbounded": {
+      "ev": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 150.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 0.4418866177151551,
+            "fp_windows": 334,
+            "clean_windows": 75585,
+            "fa_episodes": 5,
+            "detected": 18,
+            "total_attacks": 67,
+            "recall_pct": 26.865671641791046,
+            "event_f1": 0.4,
+            "mean_ttd_s": 0.11666666666666664,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.17498311983490722,
+            "fp_windows": 184,
+            "clean_windows": 105153,
+            "fa_episodes": 2,
+            "detected": 12,
+            "total_attacks": 95,
+            "recall_pct": 12.631578947368421,
+            "event_f1": 0.2201834862385321,
+            "mean_ttd_s": 0.11666666666666668,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 30.0,
+          "h": 25.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 2.2914599457564333,
+            "fp_windows": 1732,
+            "clean_windows": 75585,
+            "fa_episodes": 35,
+            "detected": 36,
+            "total_attacks": 67,
+            "recall_pct": 53.73134328358209,
+            "event_f1": 0.5217391304347826,
+            "mean_ttd_s": 7.237500000000001,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 1.5729460880811768,
+            "fp_windows": 1654,
+            "clean_windows": 105153,
+            "fa_episodes": 56,
+            "detected": 39,
+            "total_attacks": 95,
+            "recall_pct": 41.05263157894737,
+            "event_f1": 0.41052631578947374,
+            "mean_ttd_s": 5.696153846153847,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.75,
+          "h": 8.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 77.08804657008666,
+            "fp_windows": 58267,
+            "clean_windows": 75585,
+            "fa_episodes": 73,
+            "detected": 60,
+            "total_attacks": 67,
+            "recall_pct": 89.55223880597015,
+            "event_f1": 0.6,
+            "mean_ttd_s": 2.431666666666667,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 68.8073568989948,
+            "fp_windows": 72353,
+            "clean_windows": 105153,
+            "fa_episodes": 102,
+            "detected": 82,
+            "total_attacks": 95,
+            "recall_pct": 86.31578947368422,
+            "event_f1": 0.5878136200716846,
+            "mean_ttd_s": 2.2804878048780486,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 99.15809167446211,
+            "pre_attack_fp_win": 2120,
+            "benign_far_pct": 16.105107014197923,
+            "benign_fp_win": 760,
+            "benign_ep": 4,
+            "combined_far_pct": 42.00087501822954,
+            "combined_fp_win": 2880,
+            "pre_ep": 1,
+            "live_detected": true,
+            "live_ttd_s": 0.05
+          }
+        }
+      },
+      "rkin": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 500.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 0.2698948204008732,
+            "fp_windows": 204,
+            "clean_windows": 75585,
+            "fa_episodes": 2,
+            "detected": 3,
+            "total_attacks": 67,
+            "recall_pct": 4.477611940298507,
+            "event_f1": 0.08333333333333333,
+            "mean_ttd_s": 0.9833333333333334,
+            "med_ttd_s": 1.25
+          },
+          "blind_test": {
+            "far_pct": 0.035186823010280255,
+            "fp_windows": 37,
+            "clean_windows": 105153,
+            "fa_episodes": 1,
+            "detected": 4,
+            "total_attacks": 95,
+            "recall_pct": 4.2105263157894735,
+            "event_f1": 0.07999999999999999,
+            "mean_ttd_s": 1.05,
+            "med_ttd_s": 1.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 3.0500000000000003
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 30.0,
+          "h": 100.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 2.177680756763908,
+            "fp_windows": 1646,
+            "clean_windows": 75585,
+            "fa_episodes": 22,
+            "detected": 26,
+            "total_attacks": 67,
+            "recall_pct": 38.80597014925373,
+            "event_f1": 0.45217391304347826,
+            "mean_ttd_s": 4.584615384615385,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 1.21537188667941,
+            "fp_windows": 1278,
+            "clean_windows": 105153,
+            "fa_episodes": 22,
+            "detected": 27,
+            "total_attacks": 95,
+            "recall_pct": 28.421052631578945,
+            "event_f1": 0.375,
+            "mean_ttd_s": 7.096296296296298,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.5,
+          "h": 18.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 79.99867698617452,
+            "fp_windows": 60467,
+            "clean_windows": 75585,
+            "fa_episodes": 73,
+            "detected": 62,
+            "total_attacks": 67,
+            "recall_pct": 92.53731343283582,
+            "event_f1": 0.6138613861386139,
+            "mean_ttd_s": 2.514516129032259,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 74.5409070592375,
+            "fp_windows": 78382,
+            "clean_windows": 105153,
+            "fa_episodes": 104,
+            "detected": 82,
+            "total_attacks": 95,
+            "recall_pct": 86.31578947368422,
+            "event_f1": 0.5836298932384342,
+            "mean_ttd_s": 1.7969512195121955,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 38.353601496725915,
+            "pre_attack_fp_win": 820,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 11.958582470468135,
+            "combined_fp_win": 820,
+            "pre_ep": 4,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        }
+      },
+      "c15": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 75.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 0.44056360388966065,
+            "fp_windows": 333,
+            "clean_windows": 75585,
+            "fa_episodes": 6,
+            "detected": 7,
+            "total_attacks": 67,
+            "recall_pct": 10.44776119402985,
+            "event_f1": 0.17500000000000002,
+            "mean_ttd_s": 2.085714285714286,
+            "med_ttd_s": 0.8500000000000001
+          },
+          "blind_test": {
+            "far_pct": 0.24345477542247965,
+            "fp_windows": 256,
+            "clean_windows": 105153,
+            "fa_episodes": 5,
+            "detected": 8,
+            "total_attacks": 95,
+            "recall_pct": 8.421052631578947,
+            "event_f1": 0.14814814814814814,
+            "mean_ttd_s": 9.30625,
+            "med_ttd_s": 5.050000000000001
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 15.05
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 30.0,
+          "h": 4.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 1.8482503142157836,
+            "fp_windows": 1397,
+            "clean_windows": 75585,
+            "fa_episodes": 30,
+            "detected": 13,
+            "total_attacks": 67,
+            "recall_pct": 19.402985074626866,
+            "event_f1": 0.23636363636363636,
+            "mean_ttd_s": 8.950000000000001,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.965260144741472,
+            "fp_windows": 1015,
+            "clean_windows": 105153,
+            "fa_episodes": 26,
+            "detected": 17,
+            "total_attacks": 95,
+            "recall_pct": 17.894736842105264,
+            "event_f1": 0.2463768115942029,
+            "mean_ttd_s": 7.655882352941179,
+            "med_ttd_s": 4.8500000000000005
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.75,
+          "h": 12.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": true,
+          "val": {
+            "far_pct": 75.51498313157371,
+            "fp_windows": 57078,
+            "clean_windows": 75585,
+            "fa_episodes": 73,
+            "detected": 59,
+            "total_attacks": 67,
+            "recall_pct": 88.05970149253731,
+            "event_f1": 0.592964824120603,
+            "mean_ttd_s": 1.9847457627118645,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 69.73172424942703,
+            "fp_windows": 73325,
+            "clean_windows": 105153,
+            "fa_episodes": 107,
+            "detected": 78,
+            "total_attacks": 95,
+            "recall_pct": 82.10526315789474,
+            "event_f1": 0.5571428571428572,
+            "mean_ttd_s": 2.1044871794871804,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 35.547240411599624,
+            "pre_attack_fp_win": 760,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 11.083564240921685,
+            "combined_fp_win": 760,
+            "pre_ep": 4,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        }
+      }
+    },
+    "packet_rate_untrimmed_mad_cap1p25": {
+      "ev": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 50.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.43394853476218825,
+            "fp_windows": 328,
+            "clean_windows": 75585,
+            "fa_episodes": 11,
+            "detected": 25,
+            "total_attacks": 67,
+            "recall_pct": 37.3134328358209,
+            "event_f1": 0.48543689320388356,
+            "mean_ttd_s": 4.806000000000001,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.2605726893193727,
+            "fp_windows": 274,
+            "clean_windows": 105153,
+            "fa_episodes": 15,
+            "detected": 26,
+            "total_attacks": 95,
+            "recall_pct": 27.368421052631582,
+            "event_f1": 0.3823529411764706,
+            "mean_ttd_s": 4.328846153846154,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 20.0,
+          "h": 4.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 2.2504465171661043,
+            "fp_windows": 1701,
+            "clean_windows": 75585,
+            "fa_episodes": 69,
+            "detected": 39,
+            "total_attacks": 67,
+            "recall_pct": 58.2089552238806,
+            "event_f1": 0.4457142857142858,
+            "mean_ttd_s": 7.2243589743589745,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 1.9124513803695569,
+            "fp_windows": 2011,
+            "clean_windows": 105153,
+            "fa_episodes": 96,
+            "detected": 45,
+            "total_attacks": 95,
+            "recall_pct": 47.368421052631575,
+            "event_f1": 0.3813559322033898,
+            "mean_ttd_s": 7.477777777777779,
+            "med_ttd_s": 4.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 30.0,
+          "h": 18.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.7620559634848184,
+            "fp_windows": 576,
+            "clean_windows": 75585,
+            "fa_episodes": 31,
+            "detected": 35,
+            "total_attacks": 67,
+            "recall_pct": 52.23880597014925,
+            "event_f1": 0.5263157894736842,
+            "mean_ttd_s": 7.815714285714286,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.669500632411819,
+            "fp_windows": 704,
+            "clean_windows": 105153,
+            "fa_episodes": 45,
+            "detected": 36,
+            "total_attacks": 95,
+            "recall_pct": 37.89473684210527,
+            "event_f1": 0.40909090909090906,
+            "mean_ttd_s": 6.133333333333334,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        }
+      },
+      "rkin": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 100.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.49480717073493413,
+            "fp_windows": 374,
+            "clean_windows": 75585,
+            "fa_episodes": 8,
+            "detected": 19,
+            "total_attacks": 67,
+            "recall_pct": 28.35820895522388,
+            "event_f1": 0.4042553191489362,
+            "mean_ttd_s": 6.192105263157896,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.26913164626781927,
+            "fp_windows": 283,
+            "clean_windows": 105153,
+            "fa_episodes": 8,
+            "detected": 13,
+            "total_attacks": 95,
+            "recall_pct": 13.684210526315791,
+            "event_f1": 0.22413793103448276,
+            "mean_ttd_s": 3.423076923076923,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 16.0,
+          "h": 2.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 2.3509955679036847,
+            "fp_windows": 1777,
+            "clean_windows": 75585,
+            "fa_episodes": 96,
+            "detected": 42,
+            "total_attacks": 67,
+            "recall_pct": 62.68656716417911,
+            "event_f1": 0.40975609756097564,
+            "mean_ttd_s": 7.102380952380954,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 1.7679001074624594,
+            "fp_windows": 1859,
+            "clean_windows": 105153,
+            "fa_episodes": 114,
+            "detected": 48,
+            "total_attacks": 95,
+            "recall_pct": 50.526315789473685,
+            "event_f1": 0.3735408560311284,
+            "mean_ttd_s": 8.228125,
+            "med_ttd_s": 2.25
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 30.0,
+          "h": 35.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.7183965072435007,
+            "fp_windows": 543,
+            "clean_windows": 75585,
+            "fa_episodes": 25,
+            "detected": 31,
+            "total_attacks": 67,
+            "recall_pct": 46.26865671641791,
+            "event_f1": 0.5040650406504066,
+            "mean_ttd_s": 4.816129032258065,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.4279478474223275,
+            "fp_windows": 450,
+            "clean_windows": 105153,
+            "fa_episodes": 23,
+            "detected": 30,
+            "total_attacks": 95,
+            "recall_pct": 31.57894736842105,
+            "event_f1": 0.4054054054054054,
+            "mean_ttd_s": 5.483333333333334,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        }
+      },
+      "c15": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 8.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.4048422306013098,
+            "fp_windows": 306,
+            "clean_windows": 75585,
+            "fa_episodes": 10,
+            "detected": 9,
+            "total_attacks": 67,
+            "recall_pct": 13.432835820895523,
+            "event_f1": 0.20930232558139533,
+            "mean_ttd_s": 13.944444444444445,
+            "med_ttd_s": 1.25
+          },
+          "blind_test": {
+            "far_pct": 0.09129554078342986,
+            "fp_windows": 96,
+            "clean_windows": 105153,
+            "fa_episodes": 5,
+            "detected": 3,
+            "total_attacks": 95,
+            "recall_pct": 3.1578947368421053,
+            "event_f1": 0.05825242718446602,
+            "mean_ttd_s": 7.400000000000001,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 12.0,
+          "h": 6.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 2.394655024145002,
+            "fp_windows": 1810,
+            "clean_windows": 75585,
+            "fa_episodes": 59,
+            "detected": 30,
+            "total_attacks": 67,
+            "recall_pct": 44.776119402985074,
+            "event_f1": 0.38461538461538464,
+            "mean_ttd_s": 6.500000000000001,
+            "med_ttd_s": 0.55
+          },
+          "blind_test": {
+            "far_pct": 1.4721405951328066,
+            "fp_windows": 1548,
+            "clean_windows": 105153,
+            "fa_episodes": 66,
+            "detected": 30,
+            "total_attacks": 95,
+            "recall_pct": 31.57894736842105,
+            "event_f1": 0.31413612565445026,
+            "mean_ttd_s": 6.871666666666667,
+            "med_ttd_s": 2.25
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.5,
+          "h": 220.0,
+          "interior_point": true,
+          "calib_mode": "untrimmed_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 46.39677184626579,
+            "fp_windows": 35069,
+            "clean_windows": 75585,
+            "fa_episodes": 63,
+            "detected": 38,
+            "total_attacks": 67,
+            "recall_pct": 56.71641791044776,
+            "event_f1": 0.45238095238095233,
+            "mean_ttd_s": 5.225000000000001,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 40.36118798322445,
+            "fp_windows": 42441,
+            "clean_windows": 105153,
+            "fa_episodes": 70,
+            "detected": 46,
+            "total_attacks": 95,
+            "recall_pct": 48.421052631578945,
+            "event_f1": 0.4360189573459716,
+            "mean_ttd_s": 5.698913043478263,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": false,
+            "live_ttd_s": null
+          }
+        }
+      }
+    },
+    "packet_rate_q75_mad_cap1p25": {
+      "ev": {
+        "low_far_op": {
+          "k_ref": 20.0,
+          "h": 150.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.4961301845604287,
+            "fp_windows": 375,
+            "clean_windows": 75585,
+            "fa_episodes": 7,
+            "detected": 21,
+            "total_attacks": 67,
+            "recall_pct": 31.343283582089555,
+            "event_f1": 0.4421052631578948,
+            "mean_ttd_s": 1.8404761904761902,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.14074729204112102,
+            "fp_windows": 148,
+            "clean_windows": 105153,
+            "fa_episodes": 3,
+            "detected": 16,
+            "total_attacks": 95,
+            "recall_pct": 16.842105263157894,
+            "event_f1": 0.2807017543859649,
+            "mean_ttd_s": 2.3312500000000003,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 20.0,
+          "h": 8.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 2.409208176225442,
+            "fp_windows": 1821,
+            "clean_windows": 75585,
+            "fa_episodes": 67,
+            "detected": 39,
+            "total_attacks": 67,
+            "recall_pct": 58.2089552238806,
+            "event_f1": 0.4508670520231214,
+            "mean_ttd_s": 7.2243589743589745,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 2.1777790457713997,
+            "fp_windows": 2290,
+            "clean_windows": 105153,
+            "fa_episodes": 102,
+            "detected": 47,
+            "total_attacks": 95,
+            "recall_pct": 49.473684210526315,
+            "event_f1": 0.38524590163934425,
+            "mean_ttd_s": 7.665957446808512,
+            "med_ttd_s": 1.85
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 2.8063610851262863,
+            "pre_attack_fp_win": 60,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.8750182295464488,
+            "combined_fp_win": 60,
+            "pre_ep": 3,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 30.0,
+          "h": 35.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.6959052722100946,
+            "fp_windows": 526,
+            "clean_windows": 75585,
+            "fa_episodes": 25,
+            "detected": 33,
+            "total_attacks": 67,
+            "recall_pct": 49.25373134328358,
+            "event_f1": 0.528,
+            "mean_ttd_s": 7.825757575757578,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 0.6200488811541278,
+            "fp_windows": 652,
+            "clean_windows": 105153,
+            "fa_episodes": 37,
+            "detected": 37,
+            "total_attacks": 95,
+            "recall_pct": 38.94736842105263,
+            "event_f1": 0.4378698224852071,
+            "mean_ttd_s": 6.887837837837839,
+            "med_ttd_s": 0.45
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        }
+      },
+      "rkin": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 220.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.32281537342065225,
+            "fp_windows": 244,
+            "clean_windows": 75585,
+            "fa_episodes": 6,
+            "detected": 18,
+            "total_attacks": 67,
+            "recall_pct": 26.865671641791046,
+            "event_f1": 0.39560439560439564,
+            "mean_ttd_s": 4.755555555555556,
+            "med_ttd_s": 0.45
+          },
+          "blind_test": {
+            "far_pct": 0.20161098589674092,
+            "fp_windows": 212,
+            "clean_windows": 105153,
+            "fa_episodes": 5,
+            "detected": 14,
+            "total_attacks": 95,
+            "recall_pct": 14.736842105263156,
+            "event_f1": 0.24561403508771926,
+            "mean_ttd_s": 5.878571428571429,
+            "med_ttd_s": 0.65
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 2.0500000000000003
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 20.0,
+          "h": 8.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 2.4250843421313752,
+            "fp_windows": 1833,
+            "clean_windows": 75585,
+            "fa_episodes": 86,
+            "detected": 41,
+            "total_attacks": 67,
+            "recall_pct": 61.19402985074627,
+            "event_f1": 0.42268041237113396,
+            "mean_ttd_s": 7.2841463414634156,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 2.099797438018887,
+            "fp_windows": 2208,
+            "clean_windows": 105153,
+            "fa_episodes": 107,
+            "detected": 48,
+            "total_attacks": 95,
+            "recall_pct": 50.526315789473685,
+            "event_f1": 0.384,
+            "mean_ttd_s": 7.803125000000001,
+            "med_ttd_s": 0.25
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 2.8063610851262863,
+            "pre_attack_fp_win": 60,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.8750182295464488,
+            "combined_fp_win": 60,
+            "pre_ep": 3,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.5,
+          "h": 320.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 55.88145796123569,
+            "fp_windows": 42238,
+            "clean_windows": 75585,
+            "fa_episodes": 66,
+            "detected": 47,
+            "total_attacks": 67,
+            "recall_pct": 70.1492537313433,
+            "event_f1": 0.5222222222222221,
+            "mean_ttd_s": 3.7606382978723416,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 54.67461698667656,
+            "fp_windows": 57492,
+            "clean_windows": 105153,
+            "fa_episodes": 79,
+            "detected": 58,
+            "total_attacks": 95,
+            "recall_pct": 61.05263157894737,
+            "event_f1": 0.5,
+            "mean_ttd_s": 1.797413793103448,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 2.0500000000000003
+          }
+        }
+      },
+      "c15": {
+        "low_far_op": {
+          "k_ref": 30.0,
+          "h": 75.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 0.30561619368922405,
+            "fp_windows": 231,
+            "clean_windows": 75585,
+            "fa_episodes": 5,
+            "detected": 7,
+            "total_attacks": 67,
+            "recall_pct": 10.44776119402985,
+            "event_f1": 0.17721518987341772,
+            "mean_ttd_s": 2.085714285714286,
+            "med_ttd_s": 0.8500000000000001
+          },
+          "blind_test": {
+            "far_pct": 0.1759341150514013,
+            "fp_windows": 185,
+            "clean_windows": 105153,
+            "fa_episodes": 6,
+            "detected": 8,
+            "total_attacks": 95,
+            "recall_pct": 8.421052631578947,
+            "event_f1": 0.14678899082568805,
+            "mean_ttd_s": 9.30625,
+            "med_ttd_s": 5.050000000000001
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 15.05
+          }
+        },
+        "matched_2p5_op": {
+          "k_ref": 20.0,
+          "h": 2.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 2.1512204802540187,
+            "fp_windows": 1626,
+            "clean_windows": 75585,
+            "fa_episodes": 69,
+            "detected": 32,
+            "total_attacks": 67,
+            "recall_pct": 47.76119402985074,
+            "event_f1": 0.38095238095238093,
+            "mean_ttd_s": 7.417187500000001,
+            "med_ttd_s": 0.45
+          },
+          "blind_test": {
+            "far_pct": 1.6442707293182317,
+            "fp_windows": 1729,
+            "clean_windows": 105153,
+            "fa_episodes": 85,
+            "detected": 32,
+            "total_attacks": 95,
+            "recall_pct": 33.68421052631579,
+            "event_f1": 0.3018867924528302,
+            "mean_ttd_s": 4.6609375,
+            "med_ttd_s": 0.35
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 2.8063610851262863,
+            "pre_attack_fp_win": 60,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.8750182295464488,
+            "combined_fp_win": 60,
+            "pre_ep": 3,
+            "live_detected": true,
+            "live_ttd_s": 1.05
+          }
+        },
+        "best_f1_op": {
+          "k_ref": 0.5,
+          "h": 220.0,
+          "interior_point": true,
+          "calib_mode": "q75_mad",
+          "unbounded": false,
+          "val": {
+            "far_pct": 51.548587682741285,
+            "fp_windows": 38963,
+            "clean_windows": 75585,
+            "fa_episodes": 73,
+            "detected": 47,
+            "total_attacks": 67,
+            "recall_pct": 70.1492537313433,
+            "event_f1": 0.502673796791444,
+            "mean_ttd_s": 4.850000000000001,
+            "med_ttd_s": 0.05
+          },
+          "blind_test": {
+            "far_pct": 49.81122744952593,
+            "fp_windows": 52378,
+            "clean_windows": 105153,
+            "fa_episodes": 85,
+            "detected": 56,
+            "total_attacks": 95,
+            "recall_pct": 58.94736842105262,
+            "event_f1": 0.4745762711864407,
+            "mean_ttd_s": 2.009821428571429,
+            "med_ttd_s": 0.05
+          },
+          "physical_dataport": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "pre_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 8.05
+          }
+        }
+      }
+    }
+  },
+  "legacy_20hz_zoh_trace": {
+    "note": "Prior 20 Hz ZOH repeated-accumulation bounded (1.25*h) CUSUM trace (Q75 MAD)",
+    "ev": {
+      "low_far_op": {
+        "k_ref": 12.0,
+        "h": 1800.0,
+        "val": {
+          "far_pct": 1.5690943970364488,
+          "fp_windows": 1186,
+          "clean_windows": 75585,
+          "fa_episodes": 17,
+          "detected": 20,
+          "total_attacks": 67,
+          "recall_pct": 29.850746268656714,
+          "event_f1": 0.38461538461538464,
+          "mean_ttd_s": 2.2675,
+          "med_ttd_s": 0.35000000000000003
+        },
+        "blind_test": {
+          "far_pct": 0.23679780890702118,
+          "fp_windows": 249,
+          "clean_windows": 105153,
+          "fa_episodes": 7,
+          "detected": 16,
+          "total_attacks": 95,
+          "recall_pct": 16.842105263157894,
+          "event_f1": 0.2711864406779661,
+          "mean_ttd_s": 2.66875,
+          "med_ttd_s": 0.375
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 0.0,
+          "pre_attack_fp_win": 0,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 0.0,
+          "combined_fp_win": 0,
+          "pre_ep": 0,
+          "live_detected": true,
+          "live_ttd_s": 1.4500000000000002
+        }
+      },
+      "matched_2p5_op": {
+        "k_ref": 12.0,
+        "h": 1200.0,
+        "val": {
+          "far_pct": 2.192233908844347,
+          "fp_windows": 1657,
+          "clean_windows": 75585,
+          "fa_episodes": 26,
+          "detected": 25,
+          "total_attacks": 67,
+          "recall_pct": 37.3134328358209,
+          "event_f1": 0.423728813559322,
+          "mean_ttd_s": 5.172000000000001,
+          "med_ttd_s": 0.25
+        },
+        "blind_test": {
+          "far_pct": 1.7127423849058039,
+          "fp_windows": 1801,
+          "clean_windows": 105153,
+          "fa_episodes": 29,
+          "detected": 25,
+          "total_attacks": 95,
+          "recall_pct": 26.31578947368421,
+          "event_f1": 0.3355704697986577,
+          "mean_ttd_s": 5.642,
+          "med_ttd_s": 0.5
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 9.448082319925163,
+          "pre_attack_fp_win": 202,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 2.945894706139711,
+          "combined_fp_win": 202,
+          "pre_ep": 2,
+          "live_detected": true,
+          "live_ttd_s": 1.3
+        }
+      },
+      "best_f1_op": {
+        "k_ref": 12.0,
+        "h": 600.0,
+        "val": {
+          "far_pct": 3.533769927895747,
+          "fp_windows": 2671,
+          "clean_windows": 75585,
+          "fa_episodes": 41,
+          "detected": 37,
+          "total_attacks": 67,
+          "recall_pct": 55.223880597014926,
+          "event_f1": 0.5103448275862068,
+          "mean_ttd_s": 7.48918918918919,
+          "med_ttd_s": 0.4
+        },
+        "blind_test": {
+          "far_pct": 3.4378477076260308,
+          "fp_windows": 3615,
+          "clean_windows": 105153,
+          "fa_episodes": 66,
+          "detected": 42,
+          "total_attacks": 95,
+          "recall_pct": 44.21052631578947,
+          "event_f1": 0.41379310344827586,
+          "mean_ttd_s": 5.629761904761905,
+          "med_ttd_s": 0.475
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 14.172123479887746,
+          "pre_attack_fp_win": 303,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 4.418842059209567,
+          "combined_fp_win": 303,
+          "pre_ep": 6,
+          "live_detected": true,
+          "live_ttd_s": 1.1500000000000001
+        }
+      }
+    },
+    "rkin": {
+      "low_far_op": {
+        "k_ref": 12.0,
+        "h": 1800.0,
+        "val": {
+          "far_pct": 1.9871667658927037,
+          "fp_windows": 1502,
+          "clean_windows": 75585,
+          "fa_episodes": 19,
+          "detected": 22,
+          "total_attacks": 67,
+          "recall_pct": 32.83582089552239,
+          "event_f1": 0.40740740740740744,
+          "mean_ttd_s": 4.6431818181818185,
+          "med_ttd_s": 0.475
+        },
+        "blind_test": {
+          "far_pct": 1.3190303652772626,
+          "fp_windows": 1387,
+          "clean_windows": 105153,
+          "fa_episodes": 23,
+          "detected": 22,
+          "total_attacks": 95,
+          "recall_pct": 23.157894736842106,
+          "event_f1": 0.3142857142857143,
+          "mean_ttd_s": 9.19318181818182,
+          "med_ttd_s": 1.5
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 0.4677268475210477,
+          "pre_attack_fp_win": 10,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 0.14583637159107482,
+          "combined_fp_win": 10,
+          "pre_ep": 1,
+          "live_detected": true,
+          "live_ttd_s": 1.5
+        }
+      },
+      "matched_2p5_op": {
+        "k_ref": 12.0,
+        "h": 1800.0,
+        "val": {
+          "far_pct": 1.9871667658927037,
+          "fp_windows": 1502,
+          "clean_windows": 75585,
+          "fa_episodes": 19,
+          "detected": 22,
+          "total_attacks": 67,
+          "recall_pct": 32.83582089552239,
+          "event_f1": 0.40740740740740744,
+          "mean_ttd_s": 4.6431818181818185,
+          "med_ttd_s": 0.475
+        },
+        "blind_test": {
+          "far_pct": 1.3190303652772626,
+          "fp_windows": 1387,
+          "clean_windows": 105153,
+          "fa_episodes": 23,
+          "detected": 22,
+          "total_attacks": 95,
+          "recall_pct": 23.157894736842106,
+          "event_f1": 0.3142857142857143,
+          "mean_ttd_s": 9.19318181818182,
+          "med_ttd_s": 1.5
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 0.4677268475210477,
+          "pre_attack_fp_win": 10,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 0.14583637159107482,
+          "combined_fp_win": 10,
+          "pre_ep": 1,
+          "live_detected": true,
+          "live_ttd_s": 1.5
+        }
+      },
+      "best_f1_op": {
+        "k_ref": 0.5,
+        "h": 1800.0,
+        "val": {
+          "far_pct": 57.330158100152154,
+          "fp_windows": 43333,
+          "clean_windows": 75585,
+          "fa_episodes": 73,
+          "detected": 48,
+          "total_attacks": 67,
+          "recall_pct": 71.64179104477611,
+          "event_f1": 0.5106382978723405,
+          "mean_ttd_s": 3.94375,
+          "med_ttd_s": 0.05
+        },
+        "blind_test": {
+          "far_pct": 54.824874230882614,
+          "fp_windows": 57650,
+          "clean_windows": 105153,
+          "fa_episodes": 93,
+          "detected": 62,
+          "total_attacks": 95,
+          "recall_pct": 65.26315789473685,
+          "event_f1": 0.49599999999999994,
+          "mean_ttd_s": 2.115322580645162,
+          "med_ttd_s": 0.05
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 21.28157156220767,
+          "pre_attack_fp_win": 455,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 6.635554907393903,
+          "combined_fp_win": 455,
+          "pre_ep": 2,
+          "live_detected": true,
+          "live_ttd_s": 1.4500000000000002
+        }
+      }
+    },
+    "c15": {
+      "low_far_op": {
+        "k_ref": 12.0,
+        "h": 1800.0,
+        "val": {
+          "far_pct": 0.9089104981147054,
+          "fp_windows": 687,
+          "clean_windows": 75585,
+          "fa_episodes": 8,
+          "detected": 5,
+          "total_attacks": 67,
+          "recall_pct": 7.462686567164178,
+          "event_f1": 0.12499999999999999,
+          "mean_ttd_s": 2.68,
+          "med_ttd_s": 3.35
+        },
+        "blind_test": {
+          "far_pct": 0.3318973305564273,
+          "fp_windows": 349,
+          "clean_windows": 105153,
+          "fa_episodes": 7,
+          "detected": 8,
+          "total_attacks": 95,
+          "recall_pct": 8.421052631578947,
+          "event_f1": 0.14545454545454545,
+          "mean_ttd_s": 9.7625,
+          "med_ttd_s": 8.8
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 0.0,
+          "pre_attack_fp_win": 0,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 0.0,
+          "combined_fp_win": 0,
+          "pre_ep": 0,
+          "live_detected": true,
+          "live_ttd_s": 4.0
+        }
+      },
+      "matched_2p5_op": {
+        "k_ref": 12.0,
+        "h": 600.0,
+        "val": {
+          "far_pct": 2.1115300654891844,
+          "fp_windows": 1596,
+          "clean_windows": 75585,
+          "fa_episodes": 25,
+          "detected": 17,
+          "total_attacks": 67,
+          "recall_pct": 25.37313432835821,
+          "event_f1": 0.3119266055045872,
+          "mean_ttd_s": 6.261764705882353,
+          "med_ttd_s": 1.9500000000000002
+        },
+        "blind_test": {
+          "far_pct": 1.3751390830504122,
+          "fp_windows": 1446,
+          "clean_windows": 105153,
+          "fa_episodes": 31,
+          "detected": 20,
+          "total_attacks": 95,
+          "recall_pct": 21.052631578947366,
+          "event_f1": 0.27397260273972607,
+          "mean_ttd_s": 10.317500000000003,
+          "med_ttd_s": 6.025
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 1.3096351730589337,
+          "pre_attack_fp_win": 28,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 0.4083418404550095,
+          "combined_fp_win": 28,
+          "pre_ep": 1,
+          "live_detected": true,
+          "live_ttd_s": 2.0
+        }
+      },
+      "best_f1_op": {
+        "k_ref": 0.5,
+        "h": 1800.0,
+        "val": {
+          "far_pct": 50.936032281537344,
+          "fp_windows": 38500,
+          "clean_windows": 75585,
+          "fa_episodes": 67,
+          "detected": 47,
+          "total_attacks": 67,
+          "recall_pct": 70.1492537313433,
+          "event_f1": 0.5193370165745856,
+          "mean_ttd_s": 5.176595744680853,
+          "med_ttd_s": 0.05
+        },
+        "blind_test": {
+          "far_pct": 49.94341578461861,
+          "fp_windows": 52517,
+          "clean_windows": 105153,
+          "fa_episodes": 83,
+          "detected": 56,
+          "total_attacks": 95,
+          "recall_pct": 58.94736842105262,
+          "event_f1": 0.47863247863247854,
+          "mean_ttd_s": 2.2678571428571432,
+          "med_ttd_s": 0.05
+        },
+        "physical_dataport": {
+          "pre_attack_far_pct": 3.882132834424696,
+          "pre_attack_fp_win": 83,
+          "benign_far_pct": 0.0,
+          "benign_fp_win": 0,
+          "benign_ep": 0,
+          "combined_far_pct": 1.210441884205921,
+          "combined_fp_win": 83,
+          "pre_ep": 2,
+          "live_detected": true,
+          "live_ttd_s": 3.2
+        }
+      }
+    }
+  }
+}

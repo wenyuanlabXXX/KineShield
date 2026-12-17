@@ -1,0 +1,145 @@
+[
+  {
+    "variant": "2-Layer GRU + APL",
+    "seed": 43,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.9040941286776044,
+    "best_epoch": 10,
+    "epochs_run": 17,
+    "wall_time_s": 289.6005827000481,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\gru_seed43.pth",
+    "skipped": false
+  },
+  {
+    "variant": "Dilated Causal TCN + APL",
+    "seed": 43,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.8971742671574553,
+    "best_epoch": 8,
+    "epochs_run": 15,
+    "wall_time_s": 260.69335379998665,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\tcn_seed43.pth",
+    "skipped": false
+  },
+  {
+    "variant": "2-Layer GRU + APL",
+    "seed": 44,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.9108340834407881,
+    "best_epoch": 5,
+    "epochs_run": 12,
+    "wall_time_s": 210.78579519997584,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\gru_seed44.pth",
+    "skipped": false
+  },
+  {
+    "variant": "Dilated Causal TCN + APL",
+    "seed": 44,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.8978550938254685,
+    "best_epoch": 2,
+    "epochs_run": 9,
+    "wall_time_s": 167.14849280001363,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\tcn_seed44.pth",
+    "skipped": false
+  },
+  {
+    "variant": "2-Layer GRU + APL",
+    "seed": 45,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.9016410782565543,
+    "best_epoch": 9,
+    "epochs_run": 16,
+    "wall_time_s": 285.8786795999622,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\gru_seed45.pth",
+    "skipped": false
+  },
+  {
+    "variant": "Dilated Causal TCN + APL",
+    "seed": 45,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.8983220199117102,
+    "best_epoch": 20,
+    "epochs_run": 25,
+    "wall_time_s": 422.9138218999724,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\tcn_seed45.pth",
+    "skipped": false
+  },
+  {
+    "variant": "2-Layer GRU + APL",
+    "seed": 46,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.9061805037847863,
+    "best_epoch": 12,
+    "epochs_run": 19,
+    "wall_time_s": 2192.3368205000297,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\gru_seed46.pth",
+    "skipped": false
+  },
+  {
+    "variant": "Dilated Causal TCN + APL",
+    "seed": 46,
+    "loss_mode": "apl",
+    "best_val_macro_f1": 0.898901685458727,
+    "best_epoch": 7,
+    "epochs_run": 14,
+    "wall_time_s": 82.49898279999616,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\tcn_seed46.pth",
+    "skipped": false
+  },
+  {
+    "variant": "1D-CNN + Focal Loss (gamma=2.0)",
+    "seed": 42,
+    "loss_mode": "focal",
+    "best_val_macro_f1": 0.9030591373138521,
+    "best_epoch": 3,
+    "epochs_run": 10,
+    "wall_time_s": 50.74218950001523,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\focal_seed42.pth",
+    "skipped": false
+  },
+  {
+    "variant": "1D-CNN + Focal Loss (gamma=2.0)",
+    "seed": 43,
+    "loss_mode": "focal",
+    "best_val_macro_f1": 0.898652619944254,
+    "best_epoch": 4,
+    "epochs_run": 11,
+    "wall_time_s": 51.92803949996596,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\focal_seed43.pth",
+    "skipped": false
+  },
+  {
+    "variant": "1D-CNN + Focal Loss (gamma=2.0)",
+    "seed": 44,
+    "loss_mode": "focal",
+    "best_val_macro_f1": 0.8960316074100517,
+    "best_epoch": 15,
+    "epochs_run": 22,
+    "wall_time_s": 103.72685099998489,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\focal_seed44.pth",
+    "skipped": false
+  },
+  {
+    "variant": "1D-CNN + Focal Loss (gamma=2.0)",
+    "seed": 45,
+    "loss_mode": "focal",
+    "best_val_macro_f1": 0.8941352928130115,
+    "best_epoch": 5,
+    "epochs_run": 12,
+    "wall_time_s": 57.075540699996054,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\focal_seed45.pth",
+    "skipped": false
+  },
+  {
+    "variant": "1D-CNN + Focal Loss (gamma=2.0)",
+    "seed": 46,
+    "loss_mode": "focal",
+    "best_val_macro_f1": 0.8986026095408247,
+    "best_epoch": 5,
+    "epochs_run": 12,
+    "wall_time_s": 56.26144179998664,
+    "path": "d:\\uav_training_v2\\uav_training_v2\\models\\revision_audit\\focal_seed46.pth",
+    "skipped": false
+  }
+]
