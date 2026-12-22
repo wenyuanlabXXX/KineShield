@@ -1,0 +1,1771 @@
+{
+  "default_ramp_mode": "branch3_only",
+  "table3_summary": {
+    "Short ramp (12-18 s)": {
+      "events": 22,
+      "detected": 22,
+      "recall_pct": 100.0,
+      "mean_ttd_s": 6.745454545454544,
+      "med_ttd_s": 6.125,
+      "std_ttd_s": 3.535723826206822,
+      "p95_ttd_s": 13.594999999999999,
+      "max_ttd_s": 14.75,
+      "med_ev_det_ms": 0.10651963204145432,
+      "p95_ev_det_ms": 0.15955535918474198,
+      "max_ev_det_ms": 0.16559374332427979,
+      "med_ep_det_m": 0.2549680769443512,
+      "p95_ep_det_m": 0.5487922877073288,
+      "max_ep_det_m": 1.0656929016113281
+    },
+    "Medium ramp (>18-25 s)": {
+      "events": 11,
+      "detected": 11,
+      "recall_pct": 100.0,
+      "mean_ttd_s": 9.436363636363637,
+      "med_ttd_s": 7.800000000000001,
+      "std_ttd_s": 6.125546020526397,
+      "p95_ttd_s": 17.625,
+      "max_ttd_s": 18.1,
+      "med_ev_det_ms": 0.06951148062944412,
+      "p95_ev_det_ms": 0.13056755438446999,
+      "max_ev_det_ms": 0.14155034720897675,
+      "med_ep_det_m": 0.17276887595653534,
+      "p95_ep_det_m": 0.6093611270189285,
+      "max_ep_det_m": 0.7482614517211914
+    },
+    "Long-slow ramp (>25-60 s)": {
+      "events": 27,
+      "detected": 26,
+      "recall_pct": 96.29629629629629,
+      "mean_ttd_s": 13.928846153846154,
+      "med_ttd_s": 10.75,
+      "std_ttd_s": 10.063607063582,
+      "p95_ttd_s": 32.9625,
+      "max_ttd_s": 35.4,
+      "med_ev_det_ms": 0.06063926964998245,
+      "p95_ev_det_ms": 0.19111048430204391,
+      "max_ev_det_ms": 0.30162668228149414,
+      "med_ep_det_m": 0.15261206030845642,
+      "p95_ep_det_m": 0.38193248957395554,
+      "max_ep_det_m": 1.2464351654052734
+    },
+    "Two-stage hybrid (jump > 5.5 m)": {
+      "events": 11,
+      "detected": 11,
+      "recall_pct": 100.0,
+      "mean_ttd_s": 10.850000000000001,
+      "med_ttd_s": 15.15,
+      "std_ttd_s": 6.081006196645122,
+      "p95_ttd_s": 16.575000000000003,
+      "max_ttd_s": 16.8,
+      "med_ev_det_ms": 0.2331726998090744,
+      "p95_ev_det_ms": 0.9961504936218262,
+      "max_ev_det_ms": 1.2195812463760376,
+      "med_ep_det_m": 0.6940874457359314,
+      "p95_ep_det_m": 5.021267890930176,
+      "max_ep_det_m": 6.556860446929932
+    },
+    "Step spoofing": {
+      "events": 24,
+      "detected": 24,
+      "recall_pct": 100.0,
+      "mean_ttd_s": 0.2125,
+      "med_ttd_s": 0.2,
+      "std_ttd_s": 0.043898557303553076,
+      "p95_ttd_s": 0.2924999999999999,
+      "max_ttd_s": 0.30000000000000004,
+      "med_ev_det_ms": 3.198391556739807,
+      "p95_ev_det_ms": 7.32801752090454,
+      "max_ev_det_ms": 7.547031402587891,
+      "med_ep_det_m": 11.540310859680176,
+      "p95_ep_det_m": 29.966731357574464,
+      "max_ep_det_m": 31.703550338745117,
+      "step_open_loop_ref": {
+        "horizon_note": "Short (~0.2 s) horizon where open-loop INS drift is < 0.01 m",
+        "med_dv_ms": 3.442734267813722,
+        "p95_dv_ms": 7.44093853841636,
+        "max_dv_ms": 7.631943900921062,
+        "med_dp_m": 12.45056221962173,
+        "p95_dp_m": 31.39527796293919,
+        "max_dp_m": 34.604723410165256
+      }
+    },
+    "Overall": {
+      "events": 95,
+      "detected": 94,
+      "recall_pct": 98.94736842105263,
+      "mean_ttd_s": 7.859574468085109,
+      "med_ttd_s": 5.800000000000001,
+      "std_ttd_s": 8.14887825655772,
+      "p95_ttd_s": 26.505,
+      "max_ttd_s": 35.4,
+      "med_ev_det_ms": 0.11071039736270905,
+      "p95_ev_det_ms": 6.665882921218872,
+      "max_ev_det_ms": 7.547031402587891,
+      "med_ep_det_m": 0.2834601104259491,
+      "p95_ep_det_m": 23.540132331848138,
+      "max_ep_det_m": 31.703550338745117
+    }
+  },
+  "table3_five_seed_summary": {
+    "n_seeds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "ramp_mode": "branch3_only",
+    "five_seed_mean_std": {
+      "Short ramp (12-18 s)": {
+        "events": [
+          22.0,
+          0.0
+        ],
+        "detected": [
+          21.8,
+          0.39999999999999997
+        ],
+        "recall_pct": [
+          99.0909090909091,
+          1.8181818181818188
+        ],
+        "mean_ttd_s": [
+          6.298441558441558,
+          0.6268721462991482
+        ],
+        "med_ttd_s": [
+          5.755000000000001,
+          0.6130660649554825
+        ],
+        "std_ttd_s": [
+          3.7830569254465147,
+          0.2725431067848494
+        ],
+        "p95_ttd_s": [
+          13.018499999999998,
+          1.1885491155185801
+        ],
+        "max_ttd_s": [
+          14.77,
+          1.6690116836020055
+        ],
+        "med_ev_det_ms": [
+          0.10466244220733642,
+          0.003120120381092034
+        ],
+        "p95_ev_det_ms": [
+          0.2439444543421268,
+          0.13518258992098703
+        ],
+        "med_ep_det_m": [
+          0.2501230850815773,
+          0.005021871783497574
+        ],
+        "p95_ep_det_m": [
+          0.5929640626907349,
+          0.0688670621768582
+        ]
+      },
+      "Medium ramp (>18-25 s)": {
+        "events": [
+          11.0,
+          0.0
+        ],
+        "detected": [
+          11.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          7.24,
+          1.2243547803227521
+        ],
+        "med_ttd_s": [
+          6.24,
+          1.4001428498549715
+        ],
+        "std_ttd_s": [
+          5.061539797479169,
+          0.6395220342205157
+        ],
+        "p95_ttd_s": [
+          15.485,
+          1.2986146464598336
+        ],
+        "max_ttd_s": [
+          16.59,
+          1.434712514756876
+        ],
+        "med_ev_det_ms": [
+          0.07426669150590896,
+          0.004038156542424899
+        ],
+        "p95_ev_det_ms": [
+          0.15231048241257666,
+          0.014813823448308533
+        ],
+        "med_ep_det_m": [
+          0.10923698246479034,
+          0.03367650432449736
+        ],
+        "p95_ep_det_m": [
+          0.5207478985190391,
+          0.10518968737284598
+        ]
+      },
+      "Long-slow ramp (>25-60 s)": {
+        "events": [
+          27.0,
+          0.0
+        ],
+        "detected": [
+          26.8,
+          0.39999999999999997
+        ],
+        "recall_pct": [
+          99.25925925925927,
+          1.481481481481484
+        ],
+        "mean_ttd_s": [
+          11.819472934472934,
+          1.8577235127609426
+        ],
+        "med_ttd_s": [
+          9.61,
+          1.4147084505296488
+        ],
+        "std_ttd_s": [
+          8.173803153097401,
+          1.4226102923910757
+        ],
+        "p95_ttd_s": [
+          27.746499999999997,
+          4.645278140219378
+        ],
+        "max_ttd_s": [
+          31.939999999999998,
+          3.3979994114184287
+        ],
+        "med_ev_det_ms": [
+          0.06701689660549164,
+          0.006260940654572184
+        ],
+        "p95_ev_det_ms": [
+          0.19189324826002122,
+          0.061332561486583566
+        ],
+        "med_ep_det_m": [
+          0.1269794836640358,
+          0.016091727040879147
+        ],
+        "p95_ep_det_m": [
+          0.4077117994427681,
+          0.037779425178422574
+        ]
+      },
+      "Two-stage hybrid (jump > 5.5 m)": {
+        "events": [
+          11.0,
+          0.0
+        ],
+        "detected": [
+          11.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          9.615454545454545,
+          0.836455528548691
+        ],
+        "med_ttd_s": [
+          12.04,
+          1.7459667808981933
+        ],
+        "std_ttd_s": [
+          6.012024177297962,
+          0.1880170618633029
+        ],
+        "p95_ttd_s": [
+          16.215000000000003,
+          0.39230090491866104
+        ],
+        "max_ttd_s": [
+          16.440000000000005,
+          0.1799999999999997
+        ],
+        "med_ev_det_ms": [
+          0.13034026473760604,
+          0.05165258749759578
+        ],
+        "p95_ev_det_ms": [
+          0.596314986795187,
+          0.2782611131053936
+        ],
+        "med_ep_det_m": [
+          0.3041606158018112,
+          0.20996414024734983
+        ],
+        "p95_ep_det_m": [
+          3.0110221594572066,
+          1.6895158636080885
+        ]
+      },
+      "Step spoofing": {
+        "events": [
+          24.0,
+          0.0
+        ],
+        "detected": [
+          24.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          0.2379166666666667,
+          0.013781529507117701
+        ],
+        "med_ttd_s": [
+          0.23000000000000004,
+          0.0187082869338697
+        ],
+        "std_ttd_s": [
+          0.050239007960502936,
+          0.008809346124686201
+        ],
+        "p95_ttd_s": [
+          0.307,
+          0.01798610574860492
+        ],
+        "max_ttd_s": [
+          0.38000000000000006,
+          0.06782329983125267
+        ],
+        "med_ev_det_ms": [
+          3.1588838577270506,
+          0.04706904464653784
+        ],
+        "p95_ev_det_ms": [
+          7.32801752090454,
+          0.0
+        ],
+        "med_ep_det_m": [
+          9.663719367980956,
+          1.5727427575815591
+        ],
+        "p95_ep_det_m": [
+          29.966731357574464,
+          0.0
+        ]
+      },
+      "Overall": {
+        "events": [
+          95.0,
+          0.0
+        ],
+        "detected": [
+          94.6,
+          0.4898979485566356
+        ],
+        "recall_pct": [
+          99.57894736842105,
+          0.5156820511122487
+        ],
+        "mean_ttd_s": [
+          6.817125419932813,
+          0.7830835250022733
+        ],
+        "med_ttd_s": [
+          4.825,
+          0.6344288770224762
+        ],
+        "std_ttd_s": [
+          7.001288965161491,
+          0.8559840326443501
+        ],
+        "p95_ttd_s": [
+          20.13949999999999,
+          4.045312843279244
+        ],
+        "max_ttd_s": [
+          31.939999999999998,
+          3.3979994114184287
+        ],
+        "med_ev_det_ms": [
+          0.10673131719231606,
+          0.004191069217599566
+        ],
+        "p95_ev_det_ms": [
+          6.6197600030899055,
+          0.03742421068898699
+        ],
+        "med_ep_det_m": [
+          0.253670671582222,
+          0.015576667026075894
+        ],
+        "p95_ep_det_m": [
+          23.5073087310791,
+          0.026800357801657824
+        ]
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "summary": {
+          "Short ramp (12-18 s)": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.745454545454544,
+            "med_ttd_s": 6.125,
+            "std_ttd_s": 3.535723826206822,
+            "p95_ttd_s": 13.594999999999999,
+            "max_ttd_s": 14.75,
+            "med_ev_det_ms": 0.10651963204145432,
+            "p95_ev_det_ms": 0.15955535918474198,
+            "max_ev_det_ms": 0.16559374332427979,
+            "med_ep_det_m": 0.2549680769443512,
+            "p95_ep_det_m": 0.5487922877073288,
+            "max_ep_det_m": 1.0656929016113281
+          },
+          "Medium ramp (>18-25 s)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.436363636363637,
+            "med_ttd_s": 7.800000000000001,
+            "std_ttd_s": 6.125546020526397,
+            "p95_ttd_s": 17.625,
+            "max_ttd_s": 18.1,
+            "med_ev_det_ms": 0.06951148062944412,
+            "p95_ev_det_ms": 0.13056755438446999,
+            "max_ev_det_ms": 0.14155034720897675,
+            "med_ep_det_m": 0.17276887595653534,
+            "p95_ep_det_m": 0.6093611270189285,
+            "max_ep_det_m": 0.7482614517211914
+          },
+          "Long-slow ramp (>25-60 s)": {
+            "events": 27,
+            "detected": 26,
+            "recall_pct": 96.29629629629629,
+            "mean_ttd_s": 13.928846153846154,
+            "med_ttd_s": 10.75,
+            "std_ttd_s": 10.063607063582,
+            "p95_ttd_s": 32.9625,
+            "max_ttd_s": 35.4,
+            "med_ev_det_ms": 0.06063926964998245,
+            "p95_ev_det_ms": 0.19111048430204391,
+            "max_ev_det_ms": 0.30162668228149414,
+            "med_ep_det_m": 0.15261206030845642,
+            "p95_ep_det_m": 0.38193248957395554,
+            "max_ep_det_m": 1.2464351654052734
+          },
+          "Two-stage hybrid (jump > 5.5 m)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 10.850000000000001,
+            "med_ttd_s": 15.15,
+            "std_ttd_s": 6.081006196645122,
+            "p95_ttd_s": 16.575000000000003,
+            "max_ttd_s": 16.8,
+            "med_ev_det_ms": 0.2331726998090744,
+            "p95_ev_det_ms": 0.9961504936218262,
+            "max_ev_det_ms": 1.2195812463760376,
+            "med_ep_det_m": 0.6940874457359314,
+            "p95_ep_det_m": 5.021267890930176,
+            "max_ep_det_m": 6.556860446929932
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.2125,
+            "med_ttd_s": 0.2,
+            "std_ttd_s": 0.043898557303553076,
+            "p95_ttd_s": 0.2924999999999999,
+            "max_ttd_s": 0.30000000000000004,
+            "med_ev_det_ms": 3.198391556739807,
+            "p95_ev_det_ms": 7.32801752090454,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 11.540310859680176,
+            "p95_ep_det_m": 29.966731357574464,
+            "max_ep_det_m": 31.703550338745117,
+            "step_open_loop_ref": {
+              "horizon_note": "Short (~0.2 s) horizon where open-loop INS drift is < 0.01 m",
+              "med_dv_ms": 3.442734267813722,
+              "p95_dv_ms": 7.44093853841636,
+              "max_dv_ms": 7.631943900921062,
+              "med_dp_m": 12.45056221962173,
+              "p95_dp_m": 31.39527796293919,
+              "max_dp_m": 34.604723410165256
+            }
+          },
+          "Overall": {
+            "events": 95,
+            "detected": 94,
+            "recall_pct": 98.94736842105263,
+            "mean_ttd_s": 7.859574468085109,
+            "med_ttd_s": 5.800000000000001,
+            "std_ttd_s": 8.14887825655772,
+            "p95_ttd_s": 26.505,
+            "max_ttd_s": 35.4,
+            "med_ev_det_ms": 0.11071039736270905,
+            "p95_ev_det_ms": 6.665882921218872,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 0.2834601104259491,
+            "p95_ep_det_m": 23.540132331848138,
+            "max_ep_det_m": 31.703550338745117
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "summary": {
+          "Short ramp (12-18 s)": {
+            "events": 22,
+            "detected": 21,
+            "recall_pct": 95.45454545454545,
+            "mean_ttd_s": 7.028571428571429,
+            "med_ttd_s": 6.4,
+            "std_ttd_s": 4.143542636227036,
+            "p95_ttd_s": 14.15,
+            "max_ttd_s": 16.55,
+            "med_ev_det_ms": 0.10613434761762619,
+            "p95_ev_det_ms": 0.17083987593650818,
+            "max_ev_det_ms": 0.17273640632629395,
+            "med_ep_det_m": 0.2513192594051361,
+            "p95_ep_det_m": 0.5527245998382568,
+            "max_ep_det_m": 1.0554221868515015
+          },
+          "Medium ramp (>18-25 s)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 7.331818181818181,
+            "med_ttd_s": 7.15,
+            "std_ttd_s": 5.098719657792565,
+            "p95_ttd_s": 15.425,
+            "max_ttd_s": 17.0,
+            "med_ev_det_ms": 0.07549889385700226,
+            "p95_ev_det_ms": 0.1512506827712059,
+            "max_ev_det_ms": 0.16095101833343506,
+            "med_ep_det_m": 0.09473569691181183,
+            "p95_ep_det_m": 0.5799583345651627,
+            "max_ep_det_m": 0.7482614517211914
+          },
+          "Long-slow ramp (>25-60 s)": {
+            "events": 27,
+            "detected": 27,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 12.359259259259261,
+            "med_ttd_s": 9.4,
+            "std_ttd_s": 8.904545624827607,
+            "p95_ttd_s": 30.044999999999998,
+            "max_ttd_s": 35.9,
+            "med_ev_det_ms": 0.0634302943944931,
+            "p95_ev_det_ms": 0.1333068788051605,
+            "max_ev_det_ms": 0.18551430106163025,
+            "med_ep_det_m": 0.13778798282146454,
+            "p95_ep_det_m": 0.36862441897392273,
+            "max_ep_det_m": 0.5132150650024414
+          },
+          "Two-stage hybrid (jump > 5.5 m)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.677272727272728,
+            "med_ttd_s": 10.350000000000001,
+            "std_ttd_s": 6.134898815064059,
+            "p95_ttd_s": 16.35,
+            "max_ttd_s": 16.35,
+            "med_ev_det_ms": 0.1080278530716896,
+            "p95_ev_det_ms": 0.8655466437339783,
+            "max_ev_det_ms": 1.2195812463760376,
+            "med_ep_det_m": 0.28886184096336365,
+            "p95_ep_det_m": 5.021267890930176,
+            "max_ep_det_m": 6.556860446929932
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.2520833333333334,
+            "med_ttd_s": 0.25,
+            "std_ttd_s": 0.06689414315834302,
+            "p95_ttd_s": 0.3424999999999999,
+            "max_ttd_s": 0.5,
+            "med_ev_det_ms": 3.0699641704559326,
+            "p95_ev_det_ms": 7.32801752090454,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 7.7651262283325195,
+            "p95_ep_det_m": 29.966731357574464,
+            "max_ep_det_m": 31.703550338745117,
+            "step_open_loop_ref": {
+              "horizon_note": "Short (~0.2 s) horizon where open-loop INS drift is < 0.01 m",
+              "med_dv_ms": 3.4754792062391573,
+              "p95_dv_ms": 7.4682207423821,
+              "max_dv_ms": 7.631943900921062,
+              "med_dp_m": 12.050634567043002,
+              "p95_dp_m": 31.134131487284172,
+              "max_dp_m": 34.01754006619171
+            }
+          },
+          "Overall": {
+            "events": 95,
+            "detected": 94,
+            "recall_pct": 98.94736842105263,
+            "mean_ttd_s": 7.175000000000002,
+            "med_ttd_s": 5.025,
+            "std_ttd_s": 7.399675632626414,
+            "p95_ttd_s": 18.31249999999998,
+            "max_ttd_s": 35.9,
+            "med_ev_det_ms": 0.10749560967087746,
+            "p95_ev_det_ms": 6.593476557731628,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 0.2529243677854538,
+            "p95_ep_det_m": 23.540132331848138,
+            "max_ep_det_m": 31.703550338745117
+          }
+        }
+      },
+      {
+        "seed": 44,
+        "summary": {
+          "Short ramp (12-18 s)": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.6022727272727275,
+            "med_ttd_s": 6.225,
+            "std_ttd_s": 3.6608952355427813,
+            "p95_ttd_s": 13.934999999999999,
+            "max_ttd_s": 14.75,
+            "med_ev_det_ms": 0.09881837666034698,
+            "p95_ev_det_ms": 0.15935745909810065,
+            "max_ev_det_ms": 0.17083987593650818,
+            "med_ep_det_m": 0.2529243677854538,
+            "p95_ep_det_m": 0.66236452460289,
+            "max_ep_det_m": 1.0656929016113281
+          },
+          "Medium ramp (>18-25 s)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 7.250000000000001,
+            "med_ttd_s": 7.15,
+            "std_ttd_s": 4.9333282145755595,
+            "p95_ttd_s": 15.425,
+            "max_ttd_s": 17.0,
+            "med_ev_det_ms": 0.07549889385700226,
+            "p95_ev_det_ms": 0.1512506827712059,
+            "max_ev_det_ms": 0.16095101833343506,
+            "med_ep_det_m": 0.09473569691181183,
+            "p95_ep_det_m": 0.6003963947296143,
+            "max_ep_det_m": 0.7482614517211914
+          },
+          "Long-slow ramp (>25-60 s)": {
+            "events": 27,
+            "detected": 27,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 13.516666666666667,
+            "med_ttd_s": 11.55,
+            "std_ttd_s": 8.488794356658056,
+            "p95_ttd_s": 28.33,
+            "max_ttd_s": 31.200000000000003,
+            "med_ev_det_ms": 0.06183462589979172,
+            "p95_ev_det_ms": 0.14975768923759458,
+            "max_ev_det_ms": 0.18551430106163025,
+            "med_ep_det_m": 0.11122193932533264,
+            "p95_ep_det_m": 0.39534981548786163,
+            "max_ep_det_m": 0.48875725269317627
+          },
+          "Two-stage hybrid (jump > 5.5 m)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 8.263636363636364,
+            "med_ttd_s": 10.4,
+            "std_ttd_s": 5.725266603919019,
+            "p95_ttd_s": 15.450000000000001,
+            "max_ttd_s": 16.35,
+            "med_ev_det_ms": 0.09517703950405121,
+            "p95_ev_det_ms": 0.3123272471129894,
+            "max_ev_det_ms": 0.511512041091919,
+            "med_ep_det_m": 0.08353930711746216,
+            "p95_ep_det_m": 1.0101560801267624,
+            "max_ep_det_m": 1.7314503192901611
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.24583333333333335,
+            "med_ttd_s": 0.225,
+            "std_ttd_s": 0.049826086429589175,
+            "p95_ttd_s": 0.30000000000000004,
+            "max_ttd_s": 0.35000000000000003,
+            "med_ev_det_ms": 3.1638360023498535,
+            "p95_ev_det_ms": 7.32801752090454,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 8.736424446105957,
+            "p95_ep_det_m": 29.966731357574464,
+            "max_ep_det_m": 31.703550338745117,
+            "step_open_loop_ref": {
+              "horizon_note": "Short (~0.2 s) horizon where open-loop INS drift is < 0.01 m",
+              "med_dv_ms": 3.4946566256796867,
+              "p95_dv_ms": 7.4682207423821,
+              "max_dv_ms": 7.631943900921062,
+              "med_dp_m": 12.45056221962173,
+              "p95_dp_m": 31.134131487284172,
+              "max_dp_m": 34.01754006619171
+            }
+          },
+          "Overall": {
+            "events": 95,
+            "detected": 95,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 7.228947368421055,
+            "med_ttd_s": 5.0,
+            "std_ttd_s": 7.346325894971218,
+            "p95_ttd_s": 23.179999999999993,
+            "max_ttd_s": 31.200000000000003,
+            "med_ev_det_ms": 0.09863756597042084,
+            "p95_ev_det_ms": 6.587154817581176,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 0.2430845946073532,
+            "p95_ep_det_m": 23.485426330566405,
+            "max_ep_det_m": 31.703550338745117
+          }
+        }
+      },
+      {
+        "seed": 45,
+        "summary": {
+          "Short ramp (12-18 s)": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 5.704545454545454,
+            "med_ttd_s": 4.975,
+            "std_ttd_s": 4.075060208448378,
+            "p95_ttd_s": 12.469999999999999,
+            "max_ttd_s": 16.05,
+            "med_ev_det_ms": 0.10422516241669655,
+            "p95_ev_det_ms": 0.21929783076047893,
+            "max_ev_det_ms": 1.0084123611450195,
+            "med_ep_det_m": 0.24049371480941772,
+            "p95_ep_det_m": 0.5132515758275986,
+            "max_ep_det_m": 0.6975447535514832
+          },
+          "Medium ramp (>18-25 s)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 5.986363636363635,
+            "med_ttd_s": 4.55,
+            "std_ttd_s": 4.115883364208538,
+            "p95_ttd_s": 13.525000000000002,
+            "max_ttd_s": 13.850000000000001,
+            "med_ev_det_ms": 0.08057256788015366,
+            "p95_ev_det_ms": 0.17723280936479568,
+            "max_ev_det_ms": 0.18988202512264252,
+            "med_ep_det_m": 0.10954391211271286,
+            "p95_ep_det_m": 0.33036164939403534,
+            "max_ep_det_m": 0.4116552174091339
+          },
+          "Long-slow ramp (>25-60 s)": {
+            "events": 27,
+            "detected": 27,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.953703703703704,
+            "med_ttd_s": 7.550000000000001,
+            "std_ttd_s": 7.60209432554153,
+            "p95_ttd_s": 28.295,
+            "max_ttd_s": 30.5,
+            "med_ev_det_ms": 0.07525905966758728,
+            "p95_ev_det_ms": 0.17765161991119383,
+            "max_ev_det_ms": 0.27270635962486267,
+            "med_ep_det_m": 0.11122193932533264,
+            "p95_ep_det_m": 0.4162505984306335,
+            "max_ep_det_m": 0.5132150650024414
+          },
+          "Two-stage hybrid (jump > 5.5 m)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.909090909090908,
+            "med_ttd_s": 12.15,
+            "std_ttd_s": 6.246774374238647,
+            "p95_ttd_s": 16.35,
+            "max_ttd_s": 16.35,
+            "med_ev_det_ms": 0.10878515988588333,
+            "p95_ev_det_ms": 0.40377527475357056,
+            "max_ev_det_ms": 0.511512041091919,
+            "med_ep_det_m": 0.28886184096336365,
+            "p95_ep_det_m": 2.272534966468811,
+            "max_ep_det_m": 2.813619613647461
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.24375,
+            "med_ttd_s": 0.25,
+            "std_ttd_s": 0.04854658415721269,
+            "p95_ttd_s": 0.30000000000000004,
+            "max_ttd_s": 0.4,
+            "med_ev_det_ms": 3.198391556739807,
+            "p95_ev_det_ms": 7.32801752090454,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 11.540310859680176,
+            "p95_ep_det_m": 29.966731357574464,
+            "max_ep_det_m": 31.703550338745117,
+            "step_open_loop_ref": {
+              "horizon_note": "Short (~0.2 s) horizon where open-loop INS drift is < 0.01 m",
+              "med_dv_ms": 3.4535690748453716,
+              "p95_dv_ms": 7.464941718438596,
+              "max_dv_ms": 7.631943900921062,
+              "med_dp_m": 12.244635442448661,
+              "p95_dp_m": 31.205002926014103,
+              "max_dp_m": 34.01754006619171
+            }
+          },
+          "Overall": {
+            "events": 95,
+            "detected": 95,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.052105263157896,
+            "med_ttd_s": 4.3500000000000005,
+            "std_ttd_s": 6.430518992681342,
+            "p95_ttd_s": 16.35,
+            "max_ttd_s": 30.5,
+            "med_ev_det_ms": 0.10878515988588333,
+            "p95_ev_det_ms": 6.66513090133667,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 0.24906808137893677,
+            "p95_ep_det_m": 23.485426330566405,
+            "max_ep_det_m": 31.703550338745117
+          }
+        }
+      },
+      {
+        "seed": 46,
+        "summary": {
+          "Short ramp (12-18 s)": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 5.411363636363637,
+            "med_ttd_s": 5.050000000000001,
+            "std_ttd_s": 3.5000627208075543,
+            "p95_ttd_s": 10.9425,
+            "max_ttd_s": 11.75,
+            "med_ev_det_ms": 0.10761469230055809,
+            "p95_ev_det_ms": 0.5106717467308042,
+            "max_ev_det_ms": 1.0084123611450195,
+            "med_ep_det_m": 0.2509100064635277,
+            "p95_ep_det_m": 0.6876873254775999,
+            "max_ep_det_m": 0.7485185861587524
+          },
+          "Medium ramp (>18-25 s)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.195454545454546,
+            "med_ttd_s": 4.55,
+            "std_ttd_s": 5.034221730292784,
+            "p95_ttd_s": 15.425,
+            "max_ttd_s": 17.0,
+            "med_ev_det_ms": 0.07025162130594254,
+            "p95_ev_det_ms": 0.1512506827712059,
+            "max_ev_det_ms": 0.16095101833343506,
+            "med_ep_det_m": 0.07440073043107986,
+            "p95_ep_det_m": 0.483661986887455,
+            "max_ep_det_m": 0.7482614517211914
+          },
+          "Long-slow ramp (>25-60 s)": {
+            "events": 27,
+            "detected": 27,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.338888888888889,
+            "med_ttd_s": 8.8,
+            "std_ttd_s": 5.809974394877813,
+            "p95_ttd_s": 19.099999999999998,
+            "max_ttd_s": 26.700000000000003,
+            "med_ev_det_ms": 0.07392123341560364,
+            "p95_ev_det_ms": 0.3076395690441131,
+            "max_ev_det_ms": 0.36574116349220276,
+            "med_ep_det_m": 0.12205349653959274,
+            "p95_ep_det_m": 0.476401674747467,
+            "max_ep_det_m": 1.2464351654052734
+          },
+          "Two-stage hybrid (jump > 5.5 m)": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.377272727272727,
+            "med_ttd_s": 12.15,
+            "std_ttd_s": 5.872174896622965,
+            "p95_ttd_s": 16.35,
+            "max_ttd_s": 16.35,
+            "med_ev_det_ms": 0.1065385714173317,
+            "p95_ev_det_ms": 0.40377527475357056,
+            "max_ev_det_ms": 0.511512041091919,
+            "med_ep_det_m": 0.16545264422893524,
+            "p95_ep_det_m": 1.7298839688301086,
+            "max_ep_det_m": 1.7314503192901611
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.2354166666666667,
+            "med_ttd_s": 0.225,
+            "std_ttd_s": 0.0420296687538167,
+            "p95_ttd_s": 0.30000000000000004,
+            "max_ttd_s": 0.35000000000000003,
+            "med_ev_det_ms": 3.1638360023498535,
+            "p95_ev_det_ms": 7.32801752090454,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 8.736424446105957,
+            "p95_ep_det_m": 29.966731357574464,
+            "max_ep_det_m": 31.703550338745117,
+            "step_open_loop_ref": {
+              "horizon_note": "Short (~0.2 s) horizon where open-loop INS drift is < 0.01 m",
+              "med_dv_ms": 3.4646443992075078,
+              "p95_dv_ms": 7.464941718438596,
+              "max_dv_ms": 7.631943900921062,
+              "med_dp_m": 12.45056221962173,
+              "p95_dp_m": 31.168338392436915,
+              "max_dp_m": 34.01754006619171
+            }
+          },
+          "Overall": {
+            "events": 95,
+            "detected": 95,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 5.770000000000002,
+            "med_ttd_s": 3.95,
+            "std_ttd_s": 5.681046048970763,
+            "p95_ttd_s": 16.35,
+            "max_ttd_s": 26.700000000000003,
+            "med_ev_det_ms": 0.1080278530716896,
+            "p95_ev_det_ms": 6.587154817581176,
+            "max_ev_det_ms": 7.547031402587891,
+            "med_ep_det_m": 0.23981620371341705,
+            "p95_ep_det_m": 23.485426330566405,
+            "max_ep_det_m": 31.703550338745117
+          }
+        }
+      }
+    ]
+  },
+  "table3_methodology_notes": {
+    "open_loop_drift_removed": true,
+    "reason": "Long-horizon (15-35 s) open-loop double-integrated INS drift accumulates ~60 m error even on benign flight; replaced by causal observer innovations ||e_v(t_det)||_2 and ||e_p(t_det)||_2 at alarm confirmation.",
+    "stratification_rules": {
+      "Short ramp (12-18 s)": "Non-step events with post-calibration effective duration <= 18.0 s (raw injector durations 12.35-18.00 s; Sortie 121 Event 1 truncated to 10.60 s after 7 s calibration).",
+      "Medium ramp (>18-25 s)": "Non-step events with 18.0 < duration_s <= 25.0 s.",
+      "Long-slow ramp (>25-60 s)": "Non-step events with duration_s > 25.0 s excluding two-stage hybrids (includes Sortie 108 Event 3 with 30.0 s duration and max_gnss_jump_m = 4.89 m <= 5.5 m).",
+      "Two-stage hybrid (jump > 5.5 m)": "Non-step events with 29.0 <= duration_s <= 31.0 s and max inter-sample GNSS position jump > 5.5 m.",
+      "Step spoofing": "Step-labeled attacks (base_type == Step)."
+    },
+    "step_open_loop_reference_note": "Retained ONLY for Step spoofing (~0.2 s horizon where open-loop INS drift is < 0.01 m).",
+    "long_slow_ramp_analytical_upper_bound": {
+      "formula": "||Delta p_inj(t_det)||_2 <= 0.5 * alpha_eff * TTD^2",
+      "alpha_eff_max_ms2": 0.02,
+      "seed42_med_ttd_bound_m": 1.1556250000000001,
+      "seed42_p95_ttd_bound_m": 10.865264062499998
+    }
+  },
+  "sortie125_fig3_verification": {
+    "w_atk": 3054,
+    "t_atk_rel_s": 5.0,
+    "t_latch_rel_s": 6.95,
+    "ttd_s": 1.9500000000000002,
+    "t_atk_end_rel_s": 19.400000000000002,
+    "t_observer_cross_045_rel_s": 19.8,
+    "ev_max_before_latch": 0.13055777549743652,
+    "ev_max_overall_window": 0.6130677461624146,
+    "k_gate_min": 0.08805943170158456,
+    "k_gate_median": 0.10608183914268961,
+    "k_gate_mean": 0.11186928226275798,
+    "k_gate_max": 0.2409301282446497,
+    "k_gate_at_latch": 0.10608183914268961
+  },
+  "sortie120_fig4_verification": {
+    "w_atk": 4633,
+    "t_atk_rel_s": 12.0,
+    "t_latch_rel_s": 12.2,
+    "ttd_s": 0.1999999999999993,
+    "turn_phase_fp_windows": 0,
+    "step_gate_min": 0.1,
+    "step_gate_max": 0.1813936363463699,
+    "step_gate_at_latch": 0.11861563059236772
+  },
+  "holybro_s500_fig5_verification": {
+    "seed": 42,
+    "ramp_mode": "branch3_only",
+    "onset_sec": 117.019056,
+    "t_latch_s": 118.87257899999997,
+    "ttd_s": 1.9000000000000001,
+    "pre_attack_fp_win": 0,
+    "pre_attack_clean_win": 2138
+  },
+  "multi_event_state_diagnostic": {
+    "n_event1": 29,
+    "n_subsequent": 66,
+    "b_res_pre_event1_mean_max": [
+      0.06365458295636744,
+      0.13379743080397424
+    ],
+    "b_res_pre_subseq_mean_max": [
+      0.06290761157922309,
+      0.145600461810227
+    ],
+    "tau_l_pre_event1_mean": 0.13123274164210105,
+    "tau_l_pre_subseq_mean": 0.12372776865959167,
+    "k_gate_pre_event1_mean": 0.11321815417212187,
+    "k_gate_pre_subseq_mean": 0.1161036832586946
+  },
+  "operational_far_audit": {
+    "ramp_mode": "branch3_only",
+    "sim_total_raw_frames": 176582,
+    "sim_total_flight_hours": 2.452527777777778,
+    "sim_clean_cruise_windows": 105153,
+    "sim_clean_cruise_hours": 1.4604583333333334,
+    "phys_sp_pre_clean_windows": 2138,
+    "phys_bn_clean_windows": 4719,
+    "phys_bn_clean_seconds": 235.95000000000002,
+    "phys_bn_clean_hours": 0.06554166666666666,
+    "phys_comb_clean_windows": 6857,
+    "phys_comb_clean_hours": 0.09523611111111112,
+    "per_seed": [
+      {
+        "seed": 42,
+        "sim_fa_windows": 80,
+        "sim_clean_windows": 105153,
+        "sim_far_pct": 0.07607961731952488,
+        "sim_fa_episodes": 8,
+        "sim_ep_per_total_flight_h": 3.2619406281500942,
+        "sim_ep_per_clean_cruise_h": 5.477732447005791,
+        "sim_ep_med_dur_s": 0.1,
+        "sim_ep_mean_dur_s": 0.5000000000000001,
+        "phys_sp_pre_fa_win": 0,
+        "phys_sp_pre_ep": 0,
+        "phys_bn_fa_win": 116,
+        "phys_bn_ep": 5,
+        "phys_bn_ep_per_clean_h": 76.28734901462174,
+        "phys_comb_far_pct": 1.691701910456468,
+        "phys_comb_ep_per_clean_h": 52.50109377278693,
+        "phys_ttd_s": 1.9000000000000001
+      },
+      {
+        "seed": 43,
+        "sim_fa_windows": 90,
+        "sim_clean_windows": 105153,
+        "sim_far_pct": 0.0855895694844655,
+        "sim_fa_episodes": 9,
+        "sim_ep_per_total_flight_h": 3.669683206668856,
+        "sim_ep_per_clean_cruise_h": 6.162449002881515,
+        "sim_ep_med_dur_s": 0.2,
+        "sim_ep_mean_dur_s": 0.5,
+        "phys_sp_pre_fa_win": 48,
+        "phys_sp_pre_ep": 3,
+        "phys_bn_fa_win": 291,
+        "phys_bn_ep": 8,
+        "phys_bn_ep_per_clean_h": 122.0597584233948,
+        "phys_comb_far_pct": 4.943852996937436,
+        "phys_comb_ep_per_clean_h": 115.50240630013124,
+        "phys_ttd_s": 1.3
+      },
+      {
+        "seed": 44,
+        "sim_fa_windows": 111,
+        "sim_clean_windows": 105153,
+        "sim_far_pct": 0.10556046903084078,
+        "sim_fa_episodes": 12,
+        "sim_ep_per_total_flight_h": 4.892910942225141,
+        "sim_ep_per_clean_cruise_h": 8.216598670508686,
+        "sim_ep_med_dur_s": 0.15000000000000002,
+        "sim_ep_mean_dur_s": 0.46249999999999997,
+        "phys_sp_pre_fa_win": 42,
+        "phys_sp_pre_ep": 4,
+        "phys_bn_fa_win": 116,
+        "phys_bn_ep": 6,
+        "phys_bn_ep_per_clean_h": 91.54481881754609,
+        "phys_comb_far_pct": 2.304214671138982,
+        "phys_comb_ep_per_clean_h": 105.00218754557386,
+        "phys_ttd_s": 1.5
+      },
+      {
+        "seed": 45,
+        "sim_fa_windows": 143,
+        "sim_clean_windows": 105153,
+        "sim_far_pct": 0.13599231595865072,
+        "sim_fa_episodes": 13,
+        "sim_ep_per_total_flight_h": 5.300653520743903,
+        "sim_ep_per_clean_cruise_h": 8.90131522638441,
+        "sim_ep_med_dur_s": 0.1,
+        "sim_ep_mean_dur_s": 0.5499999999999999,
+        "phys_sp_pre_fa_win": 176,
+        "phys_sp_pre_ep": 8,
+        "phys_bn_fa_win": 522,
+        "phys_bn_ep": 21,
+        "phys_bn_ep_per_clean_h": 320.40686586141135,
+        "phys_comb_far_pct": 10.179378737057023,
+        "phys_comb_ep_per_clean_h": 304.5063438821642,
+        "phys_ttd_s": 1.4500000000000002
+      },
+      {
+        "seed": 46,
+        "sim_fa_windows": 115,
+        "sim_clean_windows": 105153,
+        "sim_far_pct": 0.10936444989681701,
+        "sim_fa_episodes": 25,
+        "sim_ep_per_total_flight_h": 10.193564462969045,
+        "sim_ep_per_clean_cruise_h": 17.117913896893096,
+        "sim_ep_med_dur_s": 0.1,
+        "sim_ep_mean_dur_s": 0.23000000000000004,
+        "phys_sp_pre_fa_win": 144,
+        "phys_sp_pre_ep": 7,
+        "phys_bn_fa_win": 269,
+        "phys_bn_ep": 11,
+        "phys_bn_ep_per_clean_h": 167.83216783216784,
+        "phys_comb_far_pct": 6.02304214671139,
+        "phys_comb_ep_per_clean_h": 189.00393758203293,
+        "phys_ttd_s": 1.6500000000000001
+      }
+    ],
+    "five_seed_mean_std": {
+      "sim_fa_windows": [
+        107.8,
+        21.866869917754578
+      ],
+      "sim_far_pct": [
+        0.10251728433805977,
+        0.020795288691482477
+      ],
+      "sim_fa_episodes": [
+        13.4,
+        6.086049621881176
+      ],
+      "sim_ep_per_clean_cruise_h": [
+        9.175201848734698,
+        4.16721893598323
+      ],
+      "phys_bn_ep": [
+        10.2,
+        5.775811631277461
+      ],
+      "phys_bn_ep_per_clean_h": [
+        155.62619198982838,
+        88.12427155159507
+      ],
+      "phys_comb_far_pct": [
+        5.02843809246026,
+        3.035911164209024
+      ]
+    }
+  },
+  "nominal_roll_audit": {
+    "total_raw_sorties": 129,
+    "max_nominal_roll_deg": 52.95177751906489,
+    "max_nominal_roll_sortie": "raw_flight_chunk_083.npz",
+    "max_nominal_pitch_deg": 48.88603708754458,
+    "max_nominal_pitch_sortie": "raw_flight_chunk_031.npz",
+    "max_roll_all_frames_deg": 59.622665322185824,
+    "max_roll_all_frames_sortie": "raw_flight_chunk_095.npz",
+    "per_split_max_nominal_roll_deg": {
+      "train_001_080": 51.687611090243614,
+      "val_081_100": 52.95177751906489,
+      "test_101_129": 51.883510691968205
+    }
+  },
+  "sortie121_sensitivity": {
+    "event1_metadata": {
+      "sortie_id": 121,
+      "raw_start_w": 0,
+      "eff_start_w": 140,
+      "end_w": 352,
+      "calib_window_indices": [
+        40,
+        140
+      ],
+      "calib_overlap_positive_frames": 100,
+      "regime": "Aggressive ramp"
+    },
+    "seed42_all_95": {
+      "events": 95,
+      "detected": 94,
+      "recall_pct": 98.94736842105263,
+      "mean_ttd_s": 7.859574468085109,
+      "med_ttd_s": 5.800000000000001
+    },
+    "seed42_excl_s121_e1_94": {
+      "events": 94,
+      "detected": 93,
+      "recall_pct": 98.93617021276596,
+      "mean_ttd_s": 7.869354838709679,
+      "med_ttd_s": 5.65
+    },
+    "five_seed_all_95": {
+      "detected": [
+        94.6,
+        0.4898979485566356
+      ],
+      "recall_pct": [
+        99.57894736842105,
+        0.5156820511122487
+      ],
+      "mean_ttd_s": [
+        6.817125419932813,
+        0.7830835250022733
+      ],
+      "med_ttd_s": [
+        4.825,
+        0.6344288770224762
+      ]
+    },
+    "five_seed_excl_s121_e1_94": {
+      "detected": [
+        93.6,
+        0.4898979485566356
+      ],
+      "recall_pct": [
+        99.57446808510637,
+        0.5211680303793992
+      ],
+      "mean_ttd_s": [
+        6.815737817433082,
+        0.7914442552860805
+      ],
+      "med_ttd_s": [
+        4.705,
+        0.6063002556489647
+      ]
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "all_95": {
+          "events": 95,
+          "detected": 94,
+          "recall_pct": 98.94736842105263,
+          "mean_ttd_s": 7.859574468085109,
+          "med_ttd_s": 5.800000000000001
+        },
+        "excl_s121_e1": {
+          "events": 94,
+          "detected": 93,
+          "recall_pct": 98.93617021276596,
+          "mean_ttd_s": 7.869354838709679,
+          "med_ttd_s": 5.65
+        }
+      },
+      {
+        "seed": 43,
+        "all_95": {
+          "events": 95,
+          "detected": 94,
+          "recall_pct": 98.94736842105263,
+          "mean_ttd_s": 7.175000000000002,
+          "med_ttd_s": 5.025
+        },
+        "excl_s121_e1": {
+          "events": 94,
+          "detected": 93,
+          "recall_pct": 98.93617021276596,
+          "mean_ttd_s": 7.177419354838711,
+          "med_ttd_s": 4.9
+        }
+      },
+      {
+        "seed": 44,
+        "all_95": {
+          "events": 95,
+          "detected": 95,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 7.228947368421055,
+          "med_ttd_s": 5.0
+        },
+        "excl_s121_e1": {
+          "events": 94,
+          "detected": 94,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 7.231914893617022,
+          "med_ttd_s": 4.875
+        }
+      },
+      {
+        "seed": 45,
+        "all_95": {
+          "events": 95,
+          "detected": 95,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 6.052105263157896,
+          "med_ttd_s": 4.3500000000000005
+        },
+        "excl_s121_e1": {
+          "events": 94,
+          "detected": 94,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 6.042553191489363,
+          "med_ttd_s": 4.15
+        }
+      },
+      {
+        "seed": 46,
+        "all_95": {
+          "events": 95,
+          "detected": 95,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 5.770000000000002,
+          "med_ttd_s": 3.95
+        },
+        "excl_s121_e1": {
+          "events": 94,
+          "detected": 94,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 5.757446808510639,
+          "med_ttd_s": 3.95
+        }
+      }
+    ]
+  },
+  "c13_c14_neutralized": {
+    "description": "Zeroed standardized c13, c14 (North/East GNSS velocity) at inference while preserving packet arrival trigger",
+    "ramp_mode": "branch3_only",
+    "seed42": {
+      "seed": 42,
+      "sim": {
+        "detected": 95,
+        "total_attacks": 95,
+        "recall_pct": 100.0,
+        "fp_windows": 79,
+        "clean_windows": 105153,
+        "far_pct": 0.07512862210303083,
+        "fa_episodes": 7,
+        "mean_ttd_s": 6.929473684210528,
+        "med_ttd_s": 5.15
+      },
+      "phys": {
+        "pre_attack_fp_win": 0,
+        "benign_fp_win": 119,
+        "combined_fp_win": 119,
+        "combined_far_pct": 1.7354528219337904,
+        "total_ep": 5,
+        "live_detected": true,
+        "live_ttd_s": 1.9000000000000001
+      }
+    },
+    "five_seed_summary": {
+      "sim_detected": [
+        95.0,
+        0.0
+      ],
+      "sim_recall_pct": [
+        100.0,
+        0.0
+      ],
+      "sim_fp_windows": [
+        141.8,
+        83.35562368550787
+      ],
+      "sim_far_pct": [
+        0.13485112169885785,
+        0.07927079939279703
+      ],
+      "sim_fa_episodes": [
+        15.0,
+        11.627553482998906
+      ],
+      "sim_mean_ttd_s": [
+        6.399368421052633,
+        1.0558867248068178
+      ],
+      "phys_combined_fp_win": [
+        344.8,
+        207.32332237353327
+      ],
+      "phys_combined_far_pct": [
+        5.02843809246026,
+        3.0235281081162797
+      ],
+      "phys_live_ttd_s": [
+        1.56,
+        0.20346989949375807
+      ]
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "sim": {
+          "detected": 95,
+          "total_attacks": 95,
+          "recall_pct": 100.0,
+          "fp_windows": 79,
+          "clean_windows": 105153,
+          "far_pct": 0.07512862210303083,
+          "fa_episodes": 7,
+          "mean_ttd_s": 6.929473684210528,
+          "med_ttd_s": 5.15
+        },
+        "phys": {
+          "pre_attack_fp_win": 0,
+          "benign_fp_win": 119,
+          "combined_fp_win": 119,
+          "combined_far_pct": 1.7354528219337904,
+          "total_ep": 5,
+          "live_detected": true,
+          "live_ttd_s": 1.9000000000000001
+        }
+      },
+      {
+        "seed": 43,
+        "sim": {
+          "detected": 95,
+          "total_attacks": 95,
+          "recall_pct": 100.0,
+          "fp_windows": 74,
+          "clean_windows": 105153,
+          "far_pct": 0.07037364602056051,
+          "fa_episodes": 8,
+          "mean_ttd_s": 7.395263157894739,
+          "med_ttd_s": 5.15
+        },
+        "phys": {
+          "pre_attack_fp_win": 48,
+          "benign_fp_win": 291,
+          "combined_fp_win": 339,
+          "combined_far_pct": 4.943852996937436,
+          "total_ep": 11,
+          "live_detected": true,
+          "live_ttd_s": 1.3
+        }
+      },
+      {
+        "seed": 44,
+        "sim": {
+          "detected": 95,
+          "total_attacks": 95,
+          "recall_pct": 100.0,
+          "fp_windows": 134,
+          "clean_windows": 105153,
+          "far_pct": 0.12743335901020417,
+          "fa_episodes": 12,
+          "mean_ttd_s": 7.305263157894736,
+          "med_ttd_s": 5.15
+        },
+        "phys": {
+          "pre_attack_fp_win": 42,
+          "benign_fp_win": 116,
+          "combined_fp_win": 158,
+          "combined_far_pct": 2.304214671138982,
+          "total_ep": 10,
+          "live_detected": true,
+          "live_ttd_s": 1.5
+        }
+      },
+      {
+        "seed": 45,
+        "sim": {
+          "detected": 95,
+          "total_attacks": 95,
+          "recall_pct": 100.0,
+          "fp_windows": 120,
+          "clean_windows": 105153,
+          "far_pct": 0.11411942597928733,
+          "fa_episodes": 10,
+          "mean_ttd_s": 5.695263157894738,
+          "med_ttd_s": 3.75
+        },
+        "phys": {
+          "pre_attack_fp_win": 176,
+          "benign_fp_win": 522,
+          "combined_fp_win": 698,
+          "combined_far_pct": 10.179378737057023,
+          "total_ep": 29,
+          "live_detected": true,
+          "live_ttd_s": 1.4500000000000002
+        }
+      },
+      {
+        "seed": 46,
+        "sim": {
+          "detected": 95,
+          "total_attacks": 95,
+          "recall_pct": 100.0,
+          "fp_windows": 302,
+          "clean_windows": 105153,
+          "far_pct": 0.2872005553812064,
+          "fa_episodes": 38,
+          "mean_ttd_s": 4.671578947368422,
+          "med_ttd_s": 3.2
+        },
+        "phys": {
+          "pre_attack_fp_win": 144,
+          "benign_fp_win": 266,
+          "combined_fp_win": 410,
+          "combined_far_pct": 5.979291235234068,
+          "total_ep": 18,
+          "live_detected": true,
+          "live_ttd_s": 1.6500000000000001
+        }
+      }
+    ]
+  },
+  "turn_masked_attacks": {
+    "definition": "max(|roll_deg|) >= 10.0 deg OR max(|omega_z^b|) >= 0.15 rad/s within 20-frame (1.0 s) pre-onset lookback",
+    "ramp_mode": "branch3_only",
+    "seed42_turn_masked": {
+      "events": 12,
+      "detected": 12,
+      "recall_pct": 100.0,
+      "mean_ttd_s": 10.9125,
+      "med_ttd_s": 13.65
+    },
+    "seed42_level_cruise": {
+      "events": 83,
+      "detected": 82,
+      "recall_pct": 98.79518072289156,
+      "mean_ttd_s": 7.412804878048781,
+      "med_ttd_s": 5.4
+    },
+    "seed42_turn_masked_events": [
+      {
+        "sortie_id": 101,
+        "event_index": 1,
+        "regime": "Aggressive ramp",
+        "intercepted": true,
+        "ttd_s": 4.6000000000000005,
+        "pre_onset_max_roll_deg": 17.25574493408203,
+        "pre_onset_max_wz_rads": 1.8908448219299316
+      },
+      {
+        "sortie_id": 101,
+        "event_index": 2,
+        "regime": "Long-slow ramp",
+        "intercepted": true,
+        "ttd_s": 27.35,
+        "pre_onset_max_roll_deg": 15.642508506774902,
+        "pre_onset_max_wz_rads": 1.0596686601638794
+      },
+      {
+        "sortie_id": 102,
+        "event_index": 4,
+        "regime": "Step spoofing",
+        "intercepted": true,
+        "ttd_s": 0.25,
+        "pre_onset_max_roll_deg": 21.165666580200195,
+        "pre_onset_max_wz_rads": 0.04154536873102188
+      },
+      {
+        "sortie_id": 107,
+        "event_index": 2,
+        "regime": "Two-stage hybrid",
+        "intercepted": true,
+        "ttd_s": 15.75,
+        "pre_onset_max_roll_deg": 26.358844757080078,
+        "pre_onset_max_wz_rads": 1.1832424402236938
+      },
+      {
+        "sortie_id": 110,
+        "event_index": 4,
+        "regime": "Long-slow ramp",
+        "intercepted": true,
+        "ttd_s": 16.95,
+        "pre_onset_max_roll_deg": 8.066954612731934,
+        "pre_onset_max_wz_rads": 1.6580843925476074
+      },
+      {
+        "sortie_id": 114,
+        "event_index": 3,
+        "regime": "Step spoofing",
+        "intercepted": true,
+        "ttd_s": 0.2,
+        "pre_onset_max_roll_deg": 14.805729866027832,
+        "pre_onset_max_wz_rads": 1.7124170064926147
+      },
+      {
+        "sortie_id": 116,
+        "event_index": 4,
+        "regime": "Two-stage hybrid",
+        "intercepted": true,
+        "ttd_s": 16.35,
+        "pre_onset_max_roll_deg": 10.424491882324219,
+        "pre_onset_max_wz_rads": 2.024536371231079
+      },
+      {
+        "sortie_id": 118,
+        "event_index": 1,
+        "regime": "Step spoofing",
+        "intercepted": true,
+        "ttd_s": 0.2,
+        "pre_onset_max_roll_deg": 6.273482799530029,
+        "pre_onset_max_wz_rads": 2.9087069034576416
+      },
+      {
+        "sortie_id": 120,
+        "event_index": 2,
+        "regime": "Two-stage hybrid",
+        "intercepted": true,
+        "ttd_s": 16.8,
+        "pre_onset_max_roll_deg": 14.740461349487305,
+        "pre_onset_max_wz_rads": 0.011717736721038818
+      },
+      {
+        "sortie_id": 124,
+        "event_index": 1,
+        "regime": "Aggressive ramp",
+        "intercepted": true,
+        "ttd_s": 14.75,
+        "pre_onset_max_roll_deg": 27.31367301940918,
+        "pre_onset_max_wz_rads": 2.6181578636169434
+      },
+      {
+        "sortie_id": 124,
+        "event_index": 2,
+        "regime": "Aggressive ramp",
+        "intercepted": true,
+        "ttd_s": 12.55,
+        "pre_onset_max_roll_deg": 24.157501220703125,
+        "pre_onset_max_wz_rads": 2.294846296310425
+      },
+      {
+        "sortie_id": 128,
+        "event_index": 3,
+        "regime": "Aggressive ramp",
+        "intercepted": true,
+        "ttd_s": 5.2,
+        "pre_onset_max_roll_deg": 18.419479370117188,
+        "pre_onset_max_wz_rads": 1.272725224494934
+      }
+    ],
+    "five_seed_summary": {
+      "turn_masked_detected": [
+        12.0,
+        0.0
+      ],
+      "turn_masked_recall_pct": [
+        100.0,
+        0.0
+      ],
+      "turn_masked_mean_ttd_s": [
+        9.674166666666668,
+        1.2560448284639802
+      ],
+      "level_cruise_detected": [
+        82.6,
+        0.4898979485566356
+      ],
+      "level_cruise_recall_pct": [
+        99.51807228915662,
+        0.5902384922369143
+      ],
+      "level_cruise_mean_ttd_s": [
+        6.401604466647076,
+        0.7728656804338987
+      ]
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "turn_masked": {
+          "events": 12,
+          "detected": 12,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 10.9125,
+          "med_ttd_s": 13.65
+        },
+        "level_cruise": {
+          "events": 83,
+          "detected": 82,
+          "recall_pct": 98.79518072289156,
+          "mean_ttd_s": 7.412804878048781,
+          "med_ttd_s": 5.4
+        }
+      },
+      {
+        "seed": 43,
+        "turn_masked": {
+          "events": 12,
+          "detected": 12,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 11.083333333333334,
+          "med_ttd_s": 14.4
+        },
+        "level_cruise": {
+          "events": 83,
+          "detected": 82,
+          "recall_pct": 98.79518072289156,
+          "mean_ttd_s": 6.603048780487805,
+          "med_ttd_s": 4.55
+        }
+      },
+      {
+        "seed": 44,
+        "turn_masked": {
+          "events": 12,
+          "detected": 12,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 8.9875,
+          "med_ttd_s": 8.15
+        },
+        "level_cruise": {
+          "events": 83,
+          "detected": 83,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 6.974698795180724,
+          "med_ttd_s": 5.0
+        }
+      },
+      {
+        "seed": 45,
+        "turn_masked": {
+          "events": 12,
+          "detected": 12,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 9.6875,
+          "med_ttd_s": 10.45
+        },
+        "level_cruise": {
+          "events": 83,
+          "detected": 83,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 5.526506024096386,
+          "med_ttd_s": 3.95
+        }
+      },
+      {
+        "seed": 46,
+        "turn_masked": {
+          "events": 12,
+          "detected": 12,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 7.700000000000002,
+          "med_ttd_s": 8.15
+        },
+        "level_cruise": {
+          "events": 83,
+          "detected": 83,
+          "recall_pct": 100.0,
+          "mean_ttd_s": 5.490963855421687,
+          "med_ttd_s": 3.95
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,816 @@
+{
+  "variant": "wo_c10_c12",
+  "keep_channels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    13,
+    14,
+    15
+  ],
+  "removed_channels": [
+    10,
+    11,
+    12
+  ],
+  "ramp_mode": "branch3_only",
+  "training": [
+    {
+      "seed": 42,
+      "checkpoint_path": "models/revision_audit/wo_c10_c12/wo_c10_c12_seed42.pth",
+      "in_channels": 13,
+      "param_count": 103683,
+      "val_macro_f1": 0.8974897885939278,
+      "training_script": "revision_scripts/rev_10_ablation_c10_c12.py",
+      "configured_max_epochs": 25,
+      "configured_patience": 7,
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "early_stopped_before_max": true,
+      "wall_time_s": 52.032081399986055,
+      "skipped": false
+    },
+    {
+      "seed": 43,
+      "checkpoint_path": "models/revision_audit/wo_c10_c12/wo_c10_c12_seed43.pth",
+      "in_channels": 13,
+      "param_count": 103683,
+      "val_macro_f1": 0.8926381759926171,
+      "training_script": "revision_scripts/rev_10_ablation_c10_c12.py",
+      "configured_max_epochs": 25,
+      "configured_patience": 7,
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "early_stopped_before_max": true,
+      "wall_time_s": 49.07138589996612,
+      "skipped": false
+    },
+    {
+      "seed": 44,
+      "checkpoint_path": "models/revision_audit/wo_c10_c12/wo_c10_c12_seed44.pth",
+      "in_channels": 13,
+      "param_count": 103683,
+      "val_macro_f1": 0.902703444601853,
+      "training_script": "revision_scripts/rev_10_ablation_c10_c12.py",
+      "configured_max_epochs": 25,
+      "configured_patience": 7,
+      "best_epoch": 4,
+      "epochs_run": 11,
+      "early_stopped_before_max": true,
+      "wall_time_s": 50.8283743999782,
+      "skipped": false
+    },
+    {
+      "seed": 45,
+      "checkpoint_path": "models/revision_audit/wo_c10_c12/wo_c10_c12_seed45.pth",
+      "in_channels": 13,
+      "param_count": 103683,
+      "val_macro_f1": 0.9011771810002277,
+      "training_script": "revision_scripts/rev_10_ablation_c10_c12.py",
+      "configured_max_epochs": 25,
+      "configured_patience": 7,
+      "best_epoch": 14,
+      "epochs_run": 21,
+      "early_stopped_before_max": true,
+      "wall_time_s": 96.22678860003361,
+      "skipped": false
+    },
+    {
+      "seed": 46,
+      "checkpoint_path": "models/revision_audit/wo_c10_c12/wo_c10_c12_seed46.pth",
+      "in_channels": 13,
+      "param_count": 103683,
+      "val_macro_f1": 0.9001484014969422,
+      "training_script": "revision_scripts/rev_10_ablation_c10_c12.py",
+      "configured_max_epochs": 25,
+      "configured_patience": 7,
+      "best_epoch": 4,
+      "epochs_run": 11,
+      "early_stopped_before_max": true,
+      "wall_time_s": 49.27537599997595,
+      "skipped": false
+    }
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "sim": {
+        "recall_pct": 100.0,
+        "detected": 95,
+        "total_attacks": 95,
+        "far_pct": 0.1930520289482944,
+        "fp_windows": 203,
+        "clean_windows": 105153,
+        "fa_episodes": 14,
+        "mean_ttd_s": 7.163684210526318,
+        "med_ttd_s": 4.75,
+        "per_sortie_fp": {
+          "101": 0,
+          "102": 54,
+          "103": 39,
+          "104": 0,
+          "105": 4,
+          "106": 0,
+          "107": 1,
+          "108": 0,
+          "109": 0,
+          "110": 32,
+          "111": 0,
+          "112": 0,
+          "113": 4,
+          "114": 0,
+          "115": 0,
+          "116": 41,
+          "117": 0,
+          "118": 0,
+          "119": 0,
+          "120": 0,
+          "121": 0,
+          "122": 0,
+          "123": 0,
+          "124": 28,
+          "125": 0,
+          "126": 0,
+          "127": 0,
+          "128": 0,
+          "129": 0
+        },
+        "per_schedule": {
+          "Aggressive ramp": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.245454545454546,
+            "med_ttd_s": 6.0,
+            "med_dp_m": 1.7771303207606326,
+            "med_dv_ms": 0.5946237496451343
+          },
+          "Medium ramp": {
+            "events": 12,
+            "detected": 12,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 7.729166666666668,
+            "med_ttd_s": 6.3500000000000005,
+            "med_dp_m": 1.2229102987024958,
+            "med_dv_ms": 0.4516680033851309
+          },
+          "Long-slow ramp": {
+            "events": 26,
+            "detected": 26,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 13.092307692307694,
+            "med_ttd_s": 10.125,
+            "med_dp_m": 3.6444819585343877,
+            "med_dv_ms": 0.4335599442764634
+          },
+          "Two-stage hybrid": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.445454545454545,
+            "med_ttd_s": 6.95,
+            "med_dp_m": 2.8490591354366392,
+            "med_dv_ms": 0.4581601435661697
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.25416666666666665,
+            "med_ttd_s": 0.25,
+            "med_dp_m": 12.489687515869315,
+            "med_dv_ms": 3.4535690748453716
+          }
+        }
+      },
+      "phys": {
+        "pre_attack_far_pct": 3.0402245088868103,
+        "pre_attack_fp_win": 65,
+        "pre_attack_ep": 2,
+        "benign_far_pct": 7.75588048315321,
+        "benign_fp_win": 366,
+        "benign_ep": 11,
+        "combined_far_pct": 6.285547615575325,
+        "combined_fp_win": 431,
+        "total_clean_win": 6857,
+        "total_ep": 13,
+        "live_detected": true,
+        "live_ttd_s": 2.8000000000000003
+      }
+    },
+    {
+      "seed": 43,
+      "sim": {
+        "recall_pct": 100.0,
+        "detected": 95,
+        "total_attacks": 95,
+        "far_pct": 0.11982539727825169,
+        "fp_windows": 126,
+        "clean_windows": 105153,
+        "fa_episodes": 10,
+        "mean_ttd_s": 7.623684210526317,
+        "med_ttd_s": 5.15,
+        "per_sortie_fp": {
+          "101": 0,
+          "102": 31,
+          "103": 22,
+          "104": 16,
+          "105": 2,
+          "106": 0,
+          "107": 9,
+          "108": 0,
+          "109": 0,
+          "110": 0,
+          "111": 0,
+          "112": 0,
+          "113": 2,
+          "114": 0,
+          "115": 41,
+          "116": 3,
+          "117": 0,
+          "118": 0,
+          "119": 0,
+          "120": 0,
+          "121": 0,
+          "122": 0,
+          "123": 0,
+          "124": 0,
+          "125": 0,
+          "126": 0,
+          "127": 0,
+          "128": 0,
+          "129": 0
+        },
+        "per_schedule": {
+          "Aggressive ramp": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 5.868181818181818,
+            "med_ttd_s": 5.675000000000001,
+            "med_dp_m": 1.6335566168993467,
+            "med_dv_ms": 0.5946237496451343
+          },
+          "Medium ramp": {
+            "events": 12,
+            "detected": 12,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 7.758333333333334,
+            "med_ttd_s": 6.175000000000001,
+            "med_dp_m": 1.6654649059314095,
+            "med_dv_ms": 0.40577862839434087
+          },
+          "Long-slow ramp": {
+            "events": 26,
+            "detected": 26,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 15.098076923076926,
+            "med_ttd_s": 10.325000000000001,
+            "med_dp_m": 4.320604126365469,
+            "med_dv_ms": 0.7359520902322388
+          },
+          "Two-stage hybrid": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.513636363636364,
+            "med_ttd_s": 7.6000000000000005,
+            "med_dp_m": 1.610886882436808,
+            "med_dv_ms": 0.4581601435661697
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.20208333333333336,
+            "med_ttd_s": 0.2,
+            "med_dp_m": 12.668220351267292,
+            "med_dv_ms": 3.442734267813722
+          }
+        }
+      },
+      "phys": {
+        "pre_attack_far_pct": 0.7483629560336763,
+        "pre_attack_fp_win": 16,
+        "pre_attack_ep": 1,
+        "benign_far_pct": 1.758847213392668,
+        "benign_fp_win": 83,
+        "benign_ep": 8,
+        "combined_far_pct": 1.4437800787516406,
+        "combined_fp_win": 99,
+        "total_clean_win": 6857,
+        "total_ep": 9,
+        "live_detected": true,
+        "live_ttd_s": 2.75
+      }
+    },
+    {
+      "seed": 44,
+      "sim": {
+        "recall_pct": 100.0,
+        "detected": 95,
+        "total_attacks": 95,
+        "far_pct": 0.1436002776906032,
+        "fp_windows": 151,
+        "clean_windows": 105153,
+        "fa_episodes": 12,
+        "mean_ttd_s": 7.13578947368421,
+        "med_ttd_s": 5.75,
+        "per_sortie_fp": {
+          "101": 1,
+          "102": 0,
+          "103": 29,
+          "104": 0,
+          "105": 0,
+          "106": 0,
+          "107": 0,
+          "108": 0,
+          "109": 0,
+          "110": 35,
+          "111": 0,
+          "112": 0,
+          "113": 5,
+          "114": 15,
+          "115": 0,
+          "116": 40,
+          "117": 0,
+          "118": 0,
+          "119": 0,
+          "120": 0,
+          "121": 6,
+          "122": 17,
+          "123": 3,
+          "124": 0,
+          "125": 0,
+          "126": 0,
+          "127": 0,
+          "128": 0,
+          "129": 0
+        },
+        "per_schedule": {
+          "Aggressive ramp": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.865909090909091,
+            "med_ttd_s": 6.4750000000000005,
+            "med_dp_m": 1.7771303207606326,
+            "med_dv_ms": 0.6125029409600367
+          },
+          "Medium ramp": {
+            "events": 12,
+            "detected": 12,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 8.016666666666667,
+            "med_ttd_s": 6.95,
+            "med_dp_m": 0.6766340228227619,
+            "med_dv_ms": 0.47188801076583575
+          },
+          "Long-slow ramp": {
+            "events": 26,
+            "detected": 26,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 12.01346153846154,
+            "med_ttd_s": 9.900000000000002,
+            "med_dp_m": 3.4395009057557315,
+            "med_dv_ms": 0.4042616386377944
+          },
+          "Two-stage hybrid": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 10.100000000000001,
+            "med_ttd_s": 11.0,
+            "med_dp_m": 5.537558835514214,
+            "med_dv_ms": 0.45951402753044435
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.30000000000000004,
+            "med_ttd_s": 0.30000000000000004,
+            "med_dp_m": 12.336768897949401,
+            "med_dv_ms": 3.559548085290237
+          }
+        }
+      },
+      "phys": {
+        "pre_attack_far_pct": 6.080449017773621,
+        "pre_attack_fp_win": 130,
+        "pre_attack_ep": 5,
+        "benign_far_pct": 6.971816062725153,
+        "benign_fp_win": 329,
+        "benign_ep": 11,
+        "combined_far_pct": 6.693889456030335,
+        "combined_fp_win": 459,
+        "total_clean_win": 6857,
+        "total_ep": 16,
+        "live_detected": true,
+        "live_ttd_s": 1.6500000000000001
+      }
+    },
+    {
+      "seed": 45,
+      "sim": {
+        "recall_pct": 98.94736842105263,
+        "detected": 94,
+        "total_attacks": 95,
+        "far_pct": 0.2472587562884559,
+        "fp_windows": 260,
+        "clean_windows": 105153,
+        "fa_episodes": 27,
+        "mean_ttd_s": 6.282446808510639,
+        "med_ttd_s": 4.65,
+        "per_sortie_fp": {
+          "101": 13,
+          "102": 46,
+          "103": 8,
+          "104": 2,
+          "105": 0,
+          "106": 23,
+          "107": 0,
+          "108": 0,
+          "109": 0,
+          "110": 25,
+          "111": 0,
+          "112": 5,
+          "113": 5,
+          "114": 2,
+          "115": 8,
+          "116": 62,
+          "117": 0,
+          "118": 0,
+          "119": 5,
+          "120": 9,
+          "121": 27,
+          "122": 0,
+          "123": 0,
+          "124": 6,
+          "125": 1,
+          "126": 13,
+          "127": 0,
+          "128": 0,
+          "129": 0
+        },
+        "per_schedule": {
+          "Aggressive ramp": {
+            "events": 22,
+            "detected": 21,
+            "recall_pct": 95.45454545454545,
+            "mean_ttd_s": 6.514285714285715,
+            "med_ttd_s": 6.15,
+            "med_dp_m": 0.901542379301053,
+            "med_dv_ms": 0.5919104430459573
+          },
+          "Medium ramp": {
+            "events": 12,
+            "detected": 12,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.208333333333333,
+            "med_ttd_s": 4.7,
+            "med_dp_m": 1.7810601673005486,
+            "med_dv_ms": 0.3785592725257332
+          },
+          "Long-slow ramp": {
+            "events": 26,
+            "detected": 26,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 10.346153846153848,
+            "med_ttd_s": 8.375,
+            "med_dp_m": 3.1831586768610434,
+            "med_dv_ms": 0.40180557740210376
+          },
+          "Two-stage hybrid": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 9.595454545454546,
+            "med_ttd_s": 10.950000000000001,
+            "med_dp_m": 3.6944682986130726,
+            "med_dv_ms": 0.4581601435661697
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.19583333333333333,
+            "med_ttd_s": 0.2,
+            "med_dp_m": 12.45056221962173,
+            "med_dv_ms": 3.3736782132865937
+          }
+        }
+      },
+      "phys": {
+        "pre_attack_far_pct": 7.998129092609915,
+        "pre_attack_fp_win": 171,
+        "pre_attack_ep": 8,
+        "benign_far_pct": 14.17673235855054,
+        "benign_fp_win": 669,
+        "benign_ep": 20,
+        "combined_far_pct": 12.250255213650284,
+        "combined_fp_win": 840,
+        "total_clean_win": 6857,
+        "total_ep": 28,
+        "live_detected": true,
+        "live_ttd_s": 1.25
+      }
+    },
+    {
+      "seed": 46,
+      "sim": {
+        "recall_pct": 100.0,
+        "detected": 95,
+        "total_attacks": 95,
+        "far_pct": 0.18449307199984785,
+        "fp_windows": 194,
+        "clean_windows": 105153,
+        "fa_episodes": 12,
+        "mean_ttd_s": 7.048947368421054,
+        "med_ttd_s": 5.15,
+        "per_sortie_fp": {
+          "101": 0,
+          "102": 30,
+          "103": 1,
+          "104": 0,
+          "105": 3,
+          "106": 0,
+          "107": 0,
+          "108": 0,
+          "109": 0,
+          "110": 38,
+          "111": 0,
+          "112": 0,
+          "113": 3,
+          "114": 0,
+          "115": 0,
+          "116": 95,
+          "117": 0,
+          "118": 0,
+          "119": 0,
+          "120": 0,
+          "121": 4,
+          "122": 3,
+          "123": 15,
+          "124": 2,
+          "125": 0,
+          "126": 0,
+          "127": 0,
+          "128": 0,
+          "129": 0
+        },
+        "per_schedule": {
+          "Aggressive ramp": {
+            "events": 22,
+            "detected": 22,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 6.613636363636363,
+            "med_ttd_s": 6.25,
+            "med_dp_m": 1.9327260437506038,
+            "med_dv_ms": 0.5946237496451343
+          },
+          "Medium ramp": {
+            "events": 12,
+            "detected": 12,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 7.379166666666666,
+            "med_ttd_s": 7.45,
+            "med_dp_m": 0.5920038268960292,
+            "med_dv_ms": 0.48331025407684103
+          },
+          "Long-slow ramp": {
+            "events": 26,
+            "detected": 26,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 12.986538461538458,
+            "med_ttd_s": 9.775000000000002,
+            "med_dp_m": 3.621370031319244,
+            "med_dv_ms": 0.5280163873780138
+          },
+          "Two-stage hybrid": {
+            "events": 11,
+            "detected": 11,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 8.490909090909092,
+            "med_ttd_s": 7.550000000000001,
+            "med_dp_m": 1.6718231298184199,
+            "med_dv_ms": 0.4581601435661697
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected": 24,
+            "recall_pct": 100.0,
+            "mean_ttd_s": 0.18958333333333335,
+            "med_ttd_s": 0.2,
+            "med_dp_m": 12.668220351267292,
+            "med_dv_ms": 3.3785382155106327
+          }
+        }
+      },
+      "phys": {
+        "pre_attack_far_pct": 1.8709073900841908,
+        "pre_attack_fp_win": 40,
+        "pre_attack_ep": 4,
+        "benign_far_pct": 5.8910786183513455,
+        "benign_fp_win": 278,
+        "benign_ep": 8,
+        "combined_far_pct": 4.637596616596179,
+        "combined_fp_win": 318,
+        "total_clean_win": 6857,
+        "total_ep": 12,
+        "live_detected": true,
+        "live_ttd_s": 2.2
+      }
+    }
+  ],
+  "summary": {
+    "sim": {
+      "recall_pct": [
+        99.78947368421052,
+        0.42105263157894796
+      ],
+      "detected": [
+        94.8,
+        0.4
+      ],
+      "far_pct": [
+        0.1776459064410906,
+        0.0438919064694934
+      ],
+      "fp_windows": [
+        186.8,
+        46.15365640986638
+      ],
+      "fa_episodes": [
+        15.0,
+        6.131883886702357
+      ],
+      "mean_ttd_s": [
+        7.050910414333709,
+        0.4332510524978928
+      ],
+      "med_ttd_s": [
+        5.090000000000001,
+        0.38781438859330625
+      ]
+    },
+    "phys": {
+      "pre_attack_far_pct": [
+        3.9476145930776427,
+        2.6954380350165956
+      ],
+      "pre_attack_fp_win": [
+        84.4,
+        57.628465188654815
+      ],
+      "benign_far_pct": [
+        7.310870947234582,
+        4.0073388281867395
+      ],
+      "benign_fp_win": [
+        345.0,
+        189.10631930213225
+      ],
+      "benign_ep": [
+        11.6,
+        4.409081537009721
+      ],
+      "combined_far_pct": [
+        6.2622137961207525,
+        3.518528465970503
+      ],
+      "combined_fp_win": [
+        429.4,
+        241.26549691159738
+      ],
+      "total_ep": [
+        15.6,
+        6.590902821313633
+      ],
+      "live_ttd_s": [
+        2.1300000000000003,
+        0.6071243694664217
+      ]
+    },
+    "phys_detected_count": 5,
+    "per_schedule": {
+      "Aggressive ramp": {
+        "events": 22,
+        "detected_per_seed": [
+          22,
+          22,
+          22,
+          21,
+          22
+        ],
+        "detected": [
+          21.8,
+          0.39999999999999997
+        ],
+        "recall_pct": [
+          99.0909090909091,
+          1.8181818181818188
+        ],
+        "mean_ttd_s": [
+          6.4214935064935075,
+          0.340639992741729
+        ]
+      },
+      "Medium ramp": {
+        "events": 12,
+        "detected_per_seed": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "detected": [
+          12.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          7.418333333333334,
+          0.6380993914221623
+        ]
+      },
+      "Long-slow ramp": {
+        "events": 26,
+        "detected_per_seed": [
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "detected": [
+          26.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          12.707307692307692,
+          1.549092786613656
+        ]
+      },
+      "Two-stage hybrid": {
+        "events": 11,
+        "detected_per_seed": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "detected": [
+          11.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          9.42909090909091,
+          0.5225699367959997
+        ]
+      },
+      "Step spoofing": {
+        "events": 24,
+        "detected_per_seed": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "detected": [
+          24.0,
+          0.0
+        ],
+        "recall_pct": [
+          100.0,
+          0.0
+        ],
+        "mean_ttd_s": [
+          0.22833333333333336,
+          0.04254491091122938
+        ]
+      }
+    }
+  }
+}

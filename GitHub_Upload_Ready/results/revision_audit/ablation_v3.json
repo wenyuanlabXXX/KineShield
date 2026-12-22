@@ -1,0 +1,4081 @@
+{
+  "default_ramp_mode": "branch3_only",
+  "without_mad_val_tuning": {
+    "locked_fixed_thresholds": {
+      "tau_s": 0.16,
+      "tau_l": 0.1,
+      "k_gate": 0.15
+    },
+    "legal_mad_bounds": {
+      "tau_s": [
+        0.08,
+        0.48
+      ],
+      "tau_l": [
+        0.05,
+        0.32
+      ],
+      "k_gate": [
+        0.055,
+        0.32
+      ]
+    },
+    "val_selection_criterion": "Maximize 5-seed mean Val Event-F1 on Sorties 081-100 under 1-Branch gate (val_event_f1=0.9519, val_recall=99.40%, val_far=0.0971%)"
+  },
+  "control_configs": {
+    "KCR only": {
+      "in_channels": 1,
+      "input_features": "c15 only",
+      "loss": "None (det.)",
+      "use_mad": false,
+      "step_gate": "c15>=0.25",
+      "ramp_branches": "None (2f static c15>=0.25)",
+      "N_step": 2,
+      "N_ramp": 2,
+      "min_gnss_pkts": 1,
+      "seeds": [
+        "det"
+      ]
+    },
+    "KCR + MAD": {
+      "in_channels": 1,
+      "input_features": "c15 only",
+      "loss": "None (det.)",
+      "use_mad": true,
+      "step_gate": "None",
+      "ramp_branches": "c15>=clip(base+2.2*sig,0.20,0.45) (10f)",
+      "N_step": 10,
+      "N_ramp": 10,
+      "min_gnss_pkts": 1,
+      "seeds": [
+        "det"
+      ]
+    },
+    "CNN w/o KCR": {
+      "in_channels": 15,
+      "input_features": "c0..c14 (KCR removed)",
+      "loss": "Weighted CE (c15 penalty removed)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l (ONLY c15 removed)",
+      "ramp_branches": "1-Branch B3(p1>=0.90, 0.35*tau_l) (ONLY c15 removed)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "w/o c10-c12": {
+      "in_channels": 13,
+      "input_features": "c0..c9, c13..c15 (c10-c12 removed)",
+      "loss": "APL (CE * (1 + p_atk) on y=0 & c15<=0.45)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l & c15>=max(0.10, k_gate)",
+      "ramp_branches": "1-Branch B3(p1>=0.90, 0.35*tau_l, k_gate)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Without APL": {
+      "in_channels": 16,
+      "input_features": "c0..c15 (with KCR)",
+      "loss": "Weighted CE (no APL)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l & c15>=max(0.10, k_gate)",
+      "ramp_branches": "1-Branch B3(p1>=0.90, 0.35*tau_l, k_gate)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Focal Loss (gamma=2)": {
+      "in_channels": 16,
+      "input_features": "c0..c15 (with KCR)",
+      "loss": "Class-weighted Focal (gamma=2.0)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l & c15>=max(0.10, k_gate)",
+      "ramp_branches": "1-Branch B3(p1>=0.90, 0.35*tau_l, k_gate)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Without MAD": {
+      "in_channels": 16,
+      "input_features": "c0..c15 (with KCR)",
+      "loss": "APL (CE * (1 + p_atk) on y=0 & c15<=0.45)",
+      "use_mad": false,
+      "step_gate": "fixed Val-tuned (tau_s=0.160, tau_l=0.100, k_gate=0.150)",
+      "ramp_branches": "1-Branch B3(p1>=0.90, 0.35*tau_l, k_gate)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Gate: Branches 1 v 2": {
+      "in_channels": 16,
+      "input_features": "c0..c15 (with KCR)",
+      "loss": "APL (CE * (1 + p_atk) on y=0 & c15<=0.45)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l & c15>=max(0.10, k_gate)",
+      "ramp_branches": "B1(p1>=0.84,tau_l,k_gate) | B2(p1>=0.70,tau_s,0.85*k_gate)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Gate: Full 3-Branch Ref": {
+      "in_channels": 16,
+      "input_features": "c0..c15 (with KCR)",
+      "loss": "APL (CE * (1 + p_atk) on y=0 & c15<=0.45)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l & c15>=max(0.10, k_gate)",
+      "ramp_branches": "B1 | B2 | B3 (3-Branch reference)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "Full KineShield": {
+      "in_channels": 16,
+      "input_features": "c0..c15 (with KCR)",
+      "loss": "APL (CE * (1 + p_atk) on y=0 & c15<=0.45)",
+      "use_mad": true,
+      "step_gate": "p2>=0.70 & v_innov>=tau_l & c15>=max(0.10, k_gate)",
+      "ramp_branches": "1-Branch B3(p1>=0.90, 0.35*tau_l, k_gate)",
+      "N_step": 2,
+      "N_ramp": 15,
+      "min_gnss_pkts": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    }
+  },
+  "deterministic": {
+    "kcr_only": {
+      "sim": {
+        "recall_pct": 100.0,
+        "detected": 95,
+        "total_attacks": 95,
+        "far_pct": 10.314494118094586,
+        "fp_windows": 10846,
+        "clean_windows": 105153,
+        "fa_episodes": 534,
+        "mean_ttd_s": 2.143684210526316,
+        "med_ttd_s": 0.5
+      },
+      "phys": {
+        "pre_attack_far_pct": 41.39382600561272,
+        "pre_attack_fp_win": 885,
+        "pre_attack_ep": 13,
+        "benign_far_pct": 45.09429963975419,
+        "benign_fp_win": 2128,
+        "benign_ep": 32,
+        "combined_far_pct": 43.94049876039084,
+        "combined_fp_win": 3013,
+        "total_clean_win": 6857,
+        "total_ep": 45,
+        "live_detected": true,
+        "live_ttd_s": 1.1
+      }
+    },
+    "kcr_mad": {
+      "sim": {
+        "recall_pct": 88.42105263157895,
+        "detected": 84,
+        "total_attacks": 95,
+        "far_pct": 6.543798084695634,
+        "fp_windows": 6881,
+        "clean_windows": 105153,
+        "fa_episodes": 207,
+        "mean_ttd_s": 7.259523809523809,
+        "med_ttd_s": 4.2
+      },
+      "phys": {
+        "pre_attack_far_pct": 16.791393826005613,
+        "pre_attack_fp_win": 359,
+        "pre_attack_ep": 11,
+        "benign_far_pct": 34.20216147488875,
+        "benign_fp_win": 1614,
+        "benign_ep": 34,
+        "combined_far_pct": 28.77351611491906,
+        "combined_fp_win": 1973,
+        "total_clean_win": 6857,
+        "total_ep": 45,
+        "live_detected": true,
+        "live_ttd_s": 1.5
+      }
+    }
+  },
+  "multiseed": {
+    "cnn_no_kcr": {
+      "name": "cnn_no_kcr",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.3604271870512491,
+            "fp_windows": 379,
+            "clean_windows": 105153,
+            "fa_episodes": 34,
+            "mean_ttd_s": 8.826315789473684,
+            "med_ttd_s": 6.45,
+            "per_sortie_fp": {
+              "101": 8,
+              "102": 36,
+              "103": 17,
+              "104": 22,
+              "105": 50,
+              "106": 3,
+              "107": 30,
+              "108": 18,
+              "109": 44,
+              "110": 39,
+              "111": 3,
+              "112": 0,
+              "113": 9,
+              "114": 0,
+              "115": 35,
+              "116": 10,
+              "117": 10,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 20,
+              "125": 0,
+              "126": 15,
+              "127": 0,
+              "128": 0,
+              "129": 10
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 9.401309635173059,
+            "pre_attack_fp_win": 201,
+            "pre_attack_ep": 9,
+            "benign_far_pct": 8.0737444373808,
+            "benign_fp_win": 381,
+            "benign_ep": 29,
+            "combined_far_pct": 8.487676826600554,
+            "combined_fp_win": 582,
+            "total_clean_win": 6857,
+            "total_ep": 38,
+            "live_detected": true,
+            "live_ttd_s": 1.4000000000000001
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.29861249797913514,
+            "fp_windows": 314,
+            "clean_windows": 105153,
+            "fa_episodes": 25,
+            "mean_ttd_s": 8.928947368421055,
+            "med_ttd_s": 6.2,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 22,
+              "103": 34,
+              "104": 17,
+              "105": 46,
+              "106": 1,
+              "107": 9,
+              "108": 50,
+              "109": 2,
+              "110": 38,
+              "111": 2,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 25,
+              "117": 0,
+              "118": 0,
+              "119": 4,
+              "120": 0,
+              "121": 3,
+              "122": 11,
+              "123": 4,
+              "124": 0,
+              "125": 0,
+              "126": 44,
+              "127": 0,
+              "128": 2,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 11.786716557530402,
+            "pre_attack_fp_win": 252,
+            "pre_attack_ep": 10,
+            "benign_far_pct": 15.426997245179063,
+            "benign_fp_win": 728,
+            "benign_ep": 24,
+            "combined_far_pct": 14.291964415925332,
+            "combined_fp_win": 980,
+            "total_clean_win": 6857,
+            "total_ep": 34,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.4222418761233631,
+            "fp_windows": 444,
+            "clean_windows": 105153,
+            "fa_episodes": 24,
+            "mean_ttd_s": 9.496842105263157,
+            "med_ttd_s": 6.2,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 50,
+              "103": 11,
+              "104": 2,
+              "105": 82,
+              "106": 0,
+              "107": 20,
+              "108": 53,
+              "109": 1,
+              "110": 46,
+              "111": 0,
+              "112": 0,
+              "113": 3,
+              "114": 20,
+              "115": 0,
+              "116": 112,
+              "117": 3,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 11,
+              "122": 0,
+              "123": 0,
+              "124": 4,
+              "125": 0,
+              "126": 26,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 1.824134705332086,
+            "pre_attack_fp_win": 39,
+            "pre_attack_ep": 1,
+            "benign_far_pct": 9.684255138800593,
+            "benign_fp_win": 457,
+            "benign_ep": 13,
+            "combined_far_pct": 7.23348403091731,
+            "combined_fp_win": 496,
+            "total_clean_win": 6857,
+            "total_ep": 14,
+            "live_detected": true,
+            "live_ttd_s": 1.75
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.4269968522058334,
+            "fp_windows": 449,
+            "clean_windows": 105153,
+            "fa_episodes": 35,
+            "mean_ttd_s": 8.733684210526315,
+            "med_ttd_s": 6.6000000000000005,
+            "per_sortie_fp": {
+              "101": 26,
+              "102": 31,
+              "103": 58,
+              "104": 39,
+              "105": 23,
+              "106": 9,
+              "107": 16,
+              "108": 0,
+              "109": 6,
+              "110": 28,
+              "111": 7,
+              "112": 0,
+              "113": 0,
+              "114": 1,
+              "115": 22,
+              "116": 66,
+              "117": 4,
+              "118": 13,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 25,
+              "123": 8,
+              "124": 18,
+              "125": 0,
+              "126": 33,
+              "127": 0,
+              "128": 0,
+              "129": 16
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 5.706267539756782,
+            "pre_attack_fp_win": 122,
+            "pre_attack_ep": 8,
+            "benign_far_pct": 11.12523839796567,
+            "benign_fp_win": 525,
+            "benign_ep": 26,
+            "combined_far_pct": 9.43561324194254,
+            "combined_fp_win": 647,
+            "total_clean_win": 6857,
+            "total_ep": 34,
+            "live_detected": true,
+            "live_ttd_s": 1.25
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.577254096411895,
+            "fp_windows": 607,
+            "clean_windows": 105153,
+            "fa_episodes": 41,
+            "mean_ttd_s": 8.729473684210525,
+            "med_ttd_s": 6.2,
+            "per_sortie_fp": {
+              "101": 4,
+              "102": 54,
+              "103": 10,
+              "104": 38,
+              "105": 60,
+              "106": 11,
+              "107": 36,
+              "108": 27,
+              "109": 17,
+              "110": 46,
+              "111": 2,
+              "112": 4,
+              "113": 16,
+              "114": 0,
+              "115": 0,
+              "116": 85,
+              "117": 30,
+              "118": 0,
+              "119": 2,
+              "120": 0,
+              "121": 75,
+              "122": 10,
+              "123": 42,
+              "124": 6,
+              "125": 0,
+              "126": 26,
+              "127": 0,
+              "128": 6,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.5144995322731525,
+            "pre_attack_fp_win": 11,
+            "pre_attack_ep": 3,
+            "benign_far_pct": 7.07777071413435,
+            "benign_fp_win": 334,
+            "benign_ep": 10,
+            "combined_far_pct": 5.031354819892081,
+            "combined_fp_win": 345,
+            "total_clean_win": 6857,
+            "total_ep": 13,
+            "live_detected": true,
+            "live_ttd_s": 1.55
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "detected": [
+            95.0,
+            0.0
+          ],
+          "far_pct": [
+            0.41710650195429516,
+            0.09276294176281193
+          ],
+          "fp_windows": [
+            438.6,
+            97.54301615184964
+          ],
+          "fa_episodes": [
+            31.8,
+            6.43117407632541
+          ],
+          "mean_ttd_s": [
+            8.943052631578947,
+            0.2863425684071345
+          ],
+          "med_ttd_s": [
+            6.33,
+            0.1661324772583616
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            5.846585594013096,
+            4.302375180072979
+          ],
+          "pre_attack_fp_win": [
+            125.0,
+            91.98478134996029
+          ],
+          "benign_far_pct": [
+            10.277601186692097,
+            2.9217367357871002
+          ],
+          "benign_fp_win": [
+            485.0,
+            137.87675656179326
+          ],
+          "benign_ep": [
+            20.4,
+            7.49933330370107
+          ],
+          "combined_far_pct": [
+            8.896018667055563,
+            3.0748588246158937
+          ],
+          "combined_fp_win": [
+            610.0,
+            210.84306960391183
+          ],
+          "total_ep": [
+            26.6,
+            10.8
+          ],
+          "live_ttd_s": [
+            1.45,
+            0.18165902124584948
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    },
+    "wo_c10_c12": {
+      "name": "wo_c10_c12",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.1930520289482944,
+            "fp_windows": 203,
+            "clean_windows": 105153,
+            "fa_episodes": 14,
+            "mean_ttd_s": 7.163684210526318,
+            "med_ttd_s": 4.75,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 54,
+              "103": 39,
+              "104": 0,
+              "105": 4,
+              "106": 0,
+              "107": 1,
+              "108": 0,
+              "109": 0,
+              "110": 32,
+              "111": 0,
+              "112": 0,
+              "113": 4,
+              "114": 0,
+              "115": 0,
+              "116": 41,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 28,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 3.0402245088868103,
+            "pre_attack_fp_win": 65,
+            "pre_attack_ep": 2,
+            "benign_far_pct": 7.75588048315321,
+            "benign_fp_win": 366,
+            "benign_ep": 11,
+            "combined_far_pct": 6.285547615575325,
+            "combined_fp_win": 431,
+            "total_clean_win": 6857,
+            "total_ep": 13,
+            "live_detected": true,
+            "live_ttd_s": 2.8000000000000003
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.11982539727825169,
+            "fp_windows": 126,
+            "clean_windows": 105153,
+            "fa_episodes": 10,
+            "mean_ttd_s": 7.623684210526317,
+            "med_ttd_s": 5.15,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 31,
+              "103": 22,
+              "104": 16,
+              "105": 2,
+              "106": 0,
+              "107": 9,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 2,
+              "114": 0,
+              "115": 41,
+              "116": 3,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.7483629560336763,
+            "pre_attack_fp_win": 16,
+            "pre_attack_ep": 1,
+            "benign_far_pct": 1.758847213392668,
+            "benign_fp_win": 83,
+            "benign_ep": 8,
+            "combined_far_pct": 1.4437800787516406,
+            "combined_fp_win": 99,
+            "total_clean_win": 6857,
+            "total_ep": 9,
+            "live_detected": true,
+            "live_ttd_s": 2.75
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.1436002776906032,
+            "fp_windows": 151,
+            "clean_windows": 105153,
+            "fa_episodes": 12,
+            "mean_ttd_s": 7.13578947368421,
+            "med_ttd_s": 5.75,
+            "per_sortie_fp": {
+              "101": 1,
+              "102": 0,
+              "103": 29,
+              "104": 0,
+              "105": 0,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 35,
+              "111": 0,
+              "112": 0,
+              "113": 5,
+              "114": 15,
+              "115": 0,
+              "116": 40,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 6,
+              "122": 17,
+              "123": 3,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 6.080449017773621,
+            "pre_attack_fp_win": 130,
+            "pre_attack_ep": 5,
+            "benign_far_pct": 6.971816062725153,
+            "benign_fp_win": 329,
+            "benign_ep": 11,
+            "combined_far_pct": 6.693889456030335,
+            "combined_fp_win": 459,
+            "total_clean_win": 6857,
+            "total_ep": 16,
+            "live_detected": true,
+            "live_ttd_s": 1.6500000000000001
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 98.94736842105263,
+            "detected": 94,
+            "total_attacks": 95,
+            "far_pct": 0.2472587562884559,
+            "fp_windows": 260,
+            "clean_windows": 105153,
+            "fa_episodes": 27,
+            "mean_ttd_s": 6.282446808510639,
+            "med_ttd_s": 4.65,
+            "per_sortie_fp": {
+              "101": 13,
+              "102": 46,
+              "103": 8,
+              "104": 2,
+              "105": 0,
+              "106": 23,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 25,
+              "111": 0,
+              "112": 5,
+              "113": 5,
+              "114": 2,
+              "115": 8,
+              "116": 62,
+              "117": 0,
+              "118": 0,
+              "119": 5,
+              "120": 9,
+              "121": 27,
+              "122": 0,
+              "123": 0,
+              "124": 6,
+              "125": 1,
+              "126": 13,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 7.998129092609915,
+            "pre_attack_fp_win": 171,
+            "pre_attack_ep": 8,
+            "benign_far_pct": 14.17673235855054,
+            "benign_fp_win": 669,
+            "benign_ep": 20,
+            "combined_far_pct": 12.250255213650284,
+            "combined_fp_win": 840,
+            "total_clean_win": 6857,
+            "total_ep": 28,
+            "live_detected": true,
+            "live_ttd_s": 1.25
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.18449307199984785,
+            "fp_windows": 194,
+            "clean_windows": 105153,
+            "fa_episodes": 12,
+            "mean_ttd_s": 7.048947368421054,
+            "med_ttd_s": 5.15,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 30,
+              "103": 1,
+              "104": 0,
+              "105": 3,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 38,
+              "111": 0,
+              "112": 0,
+              "113": 3,
+              "114": 0,
+              "115": 0,
+              "116": 95,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 4,
+              "122": 3,
+              "123": 15,
+              "124": 2,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 1.8709073900841908,
+            "pre_attack_fp_win": 40,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 5.8910786183513455,
+            "benign_fp_win": 278,
+            "benign_ep": 8,
+            "combined_far_pct": 4.637596616596179,
+            "combined_fp_win": 318,
+            "total_clean_win": 6857,
+            "total_ep": 12,
+            "live_detected": true,
+            "live_ttd_s": 2.2
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            99.78947368421052,
+            0.42105263157894796
+          ],
+          "detected": [
+            94.8,
+            0.4
+          ],
+          "far_pct": [
+            0.1776459064410906,
+            0.0438919064694934
+          ],
+          "fp_windows": [
+            186.8,
+            46.15365640986638
+          ],
+          "fa_episodes": [
+            15.0,
+            6.131883886702357
+          ],
+          "mean_ttd_s": [
+            7.050910414333709,
+            0.4332510524978928
+          ],
+          "med_ttd_s": [
+            5.090000000000001,
+            0.38781438859330625
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            3.9476145930776427,
+            2.6954380350165956
+          ],
+          "pre_attack_fp_win": [
+            84.4,
+            57.628465188654815
+          ],
+          "benign_far_pct": [
+            7.310870947234582,
+            4.0073388281867395
+          ],
+          "benign_fp_win": [
+            345.0,
+            189.10631930213225
+          ],
+          "benign_ep": [
+            11.6,
+            4.409081537009721
+          ],
+          "combined_far_pct": [
+            6.2622137961207525,
+            3.518528465970503
+          ],
+          "combined_fp_win": [
+            429.4,
+            241.26549691159738
+          ],
+          "total_ep": [
+            15.6,
+            6.590902821313633
+          ],
+          "live_ttd_s": [
+            2.1300000000000003,
+            0.6071243694664217
+          ]
+        },
+        "phys_detected_count": 5,
+        "per_schedule": {
+          "Aggressive ramp": {
+            "events": 22,
+            "detected_per_seed": [
+              22,
+              22,
+              22,
+              21,
+              22
+            ],
+            "detected": [
+              21.8,
+              0.39999999999999997
+            ],
+            "recall_pct": [
+              99.0909090909091,
+              1.8181818181818188
+            ],
+            "mean_ttd_s": [
+              6.4214935064935075,
+              0.340639992741729
+            ]
+          },
+          "Medium ramp": {
+            "events": 12,
+            "detected_per_seed": [
+              12,
+              12,
+              12,
+              12,
+              12
+            ],
+            "detected": [
+              12.0,
+              0.0
+            ],
+            "recall_pct": [
+              100.0,
+              0.0
+            ],
+            "mean_ttd_s": [
+              7.418333333333334,
+              0.6380993914221623
+            ]
+          },
+          "Long-slow ramp": {
+            "events": 26,
+            "detected_per_seed": [
+              26,
+              26,
+              26,
+              26,
+              26
+            ],
+            "detected": [
+              26.0,
+              0.0
+            ],
+            "recall_pct": [
+              100.0,
+              0.0
+            ],
+            "mean_ttd_s": [
+              12.707307692307692,
+              1.549092786613656
+            ]
+          },
+          "Two-stage hybrid": {
+            "events": 11,
+            "detected_per_seed": [
+              11,
+              11,
+              11,
+              11,
+              11
+            ],
+            "detected": [
+              11.0,
+              0.0
+            ],
+            "recall_pct": [
+              100.0,
+              0.0
+            ],
+            "mean_ttd_s": [
+              9.42909090909091,
+              0.5225699367959997
+            ]
+          },
+          "Step spoofing": {
+            "events": 24,
+            "detected_per_seed": [
+              24,
+              24,
+              24,
+              24,
+              24
+            ],
+            "detected": [
+              24.0,
+              0.0
+            ],
+            "recall_pct": [
+              100.0,
+              0.0
+            ],
+            "mean_ttd_s": [
+              0.22833333333333336,
+              0.04254491091122938
+            ]
+          }
+        }
+      }
+    },
+    "without_apl": {
+      "name": "without_apl",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.05135374169067929,
+            "fp_windows": 54,
+            "clean_windows": 105153,
+            "fa_episodes": 11,
+            "mean_ttd_s": 7.441578947368422,
+            "med_ttd_s": 4.8500000000000005,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 1,
+              "103": 0,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 1,
+              "108": 0,
+              "109": 10,
+              "110": 2,
+              "111": 2,
+              "112": 0,
+              "113": 0,
+              "114": 7,
+              "115": 0,
+              "116": 14,
+              "117": 0,
+              "118": 0,
+              "119": 4,
+              "120": 0,
+              "121": 0,
+              "122": 11,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 1.824134705332086,
+            "pre_attack_fp_win": 39,
+            "pre_attack_ep": 1,
+            "benign_far_pct": 3.242212333121424,
+            "benign_fp_win": 153,
+            "benign_ep": 7,
+            "combined_far_pct": 2.8000583345486363,
+            "combined_fp_win": 192,
+            "total_clean_win": 6857,
+            "total_ep": 8,
+            "live_detected": true,
+            "live_ttd_s": 2.2
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.27673960799977176,
+            "fp_windows": 291,
+            "clean_windows": 105153,
+            "fa_episodes": 24,
+            "mean_ttd_s": 6.380000000000002,
+            "med_ttd_s": 4.55,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 24,
+              "103": 78,
+              "104": 48,
+              "105": 4,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 2,
+              "110": 7,
+              "111": 2,
+              "112": 0,
+              "113": 0,
+              "114": 12,
+              "115": 5,
+              "116": 55,
+              "117": 0,
+              "118": 0,
+              "119": 16,
+              "120": 0,
+              "121": 27,
+              "122": 0,
+              "123": 9,
+              "124": 0,
+              "125": 2,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 3.1805425631431246,
+            "pre_attack_fp_win": 68,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 8.0737444373808,
+            "benign_fp_win": 381,
+            "benign_ep": 17,
+            "combined_far_pct": 6.5480530844392595,
+            "combined_fp_win": 449,
+            "total_clean_win": 6857,
+            "total_ep": 21,
+            "live_detected": true,
+            "live_ttd_s": 1.35
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.16737515810295475,
+            "fp_windows": 176,
+            "clean_windows": 105153,
+            "fa_episodes": 19,
+            "mean_ttd_s": 6.859473684210529,
+            "med_ttd_s": 4.55,
+            "per_sortie_fp": {
+              "101": 12,
+              "102": 49,
+              "103": 1,
+              "104": 0,
+              "105": 4,
+              "106": 0,
+              "107": 8,
+              "108": 0,
+              "109": 0,
+              "110": 2,
+              "111": 0,
+              "112": 0,
+              "113": 5,
+              "114": 6,
+              "115": 0,
+              "116": 42,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 38,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 9
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.7015902712815716,
+            "pre_attack_fp_win": 15,
+            "pre_attack_ep": 2,
+            "benign_far_pct": 1.8224200042381862,
+            "benign_fp_win": 86,
+            "benign_ep": 8,
+            "combined_far_pct": 1.4729473530698556,
+            "combined_fp_win": 101,
+            "total_clean_win": 6857,
+            "total_ep": 10,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.16452217245347256,
+            "fp_windows": 173,
+            "clean_windows": 105153,
+            "fa_episodes": 13,
+            "mean_ttd_s": 6.244210526315791,
+            "med_ttd_s": 3.95,
+            "per_sortie_fp": {
+              "101": 2,
+              "102": 42,
+              "103": 0,
+              "104": 14,
+              "105": 0,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 12,
+              "111": 3,
+              "112": 0,
+              "113": 4,
+              "114": 0,
+              "115": 0,
+              "116": 63,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 33,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 7.015902712815715,
+            "pre_attack_fp_win": 150,
+            "pre_attack_ep": 5,
+            "benign_far_pct": 8.79423606696334,
+            "benign_fp_win": 415,
+            "benign_ep": 16,
+            "combined_far_pct": 8.239754994895728,
+            "combined_fp_win": 565,
+            "total_clean_win": 6857,
+            "total_ep": 21,
+            "live_detected": true,
+            "live_ttd_s": 2.5
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.1730811294019191,
+            "fp_windows": 182,
+            "clean_windows": 105153,
+            "fa_episodes": 17,
+            "mean_ttd_s": 6.785263157894737,
+            "med_ttd_s": 4.0,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 47,
+              "103": 22,
+              "104": 2,
+              "105": 3,
+              "106": 0,
+              "107": 2,
+              "108": 0,
+              "109": 0,
+              "110": 1,
+              "111": 2,
+              "112": 0,
+              "113": 2,
+              "114": 0,
+              "115": 2,
+              "116": 60,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 21,
+              "126": 0,
+              "127": 0,
+              "128": 18,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 1.7773620205799812,
+            "pre_attack_fp_win": 38,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 3.2210214028395847,
+            "benign_fp_win": 152,
+            "benign_ep": 7,
+            "combined_far_pct": 2.7708910602304213,
+            "combined_fp_win": 190,
+            "total_clean_win": 6857,
+            "total_ep": 11,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "detected": [
+            95.0,
+            0.0
+          ],
+          "far_pct": [
+            0.16661436192975948,
+            0.07135734797347647
+          ],
+          "fp_windows": [
+            175.2,
+            75.03439211454972
+          ],
+          "fa_episodes": [
+            16.8,
+            4.578209256903839
+          ],
+          "mean_ttd_s": [
+            6.742105263157896,
+            0.4204570788138232
+          ],
+          "med_ttd_s": [
+            4.38,
+            0.348711915483254
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            2.8999064546304956,
+            2.203187088187291
+          ],
+          "pre_attack_fp_win": [
+            62.0,
+            47.10413994544429
+          ],
+          "benign_far_pct": [
+            5.030726848908667,
+            2.8351722509366684
+          ],
+          "benign_fp_win": [
+            237.4,
+            133.7917785217014
+          ],
+          "benign_ep": [
+            11.0,
+            4.516635916254486
+          ],
+          "combined_far_pct": [
+            4.36634096543678,
+            2.574242890239469
+          ],
+          "combined_fp_win": [
+            299.4,
+            176.51583498372037
+          ],
+          "total_ep": [
+            14.2,
+            5.635601121442148
+          ],
+          "live_ttd_s": [
+            1.73,
+            0.515363949069005
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    },
+    "focal_loss": {
+      "name": "focal_loss",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 93.6842105263158,
+            "detected": 89,
+            "total_attacks": 95,
+            "far_pct": 0.01901990432988122,
+            "fp_windows": 20,
+            "clean_windows": 105153,
+            "fa_episodes": 2,
+            "mean_ttd_s": 12.302247191011237,
+            "med_ttd_s": 9.15,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 12,
+              "103": 0,
+              "104": 0,
+              "105": 0,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 8,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "pre_attack_ep": 0,
+            "benign_far_pct": 0.21190930281839374,
+            "benign_fp_win": 10,
+            "benign_ep": 3,
+            "combined_far_pct": 0.14583637159107482,
+            "combined_fp_win": 10,
+            "total_clean_win": 6857,
+            "total_ep": 3,
+            "live_detected": true,
+            "live_ttd_s": 2.1
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 96.84210526315789,
+            "detected": 92,
+            "total_attacks": 95,
+            "far_pct": 0.06752066037107833,
+            "fp_windows": 71,
+            "clean_windows": 105153,
+            "fa_episodes": 6,
+            "mean_ttd_s": 9.540217391304349,
+            "med_ttd_s": 7.975,
+            "per_sortie_fp": {
+              "101": 2,
+              "102": 27,
+              "103": 38,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 1,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 1,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "pre_attack_ep": 0,
+            "benign_far_pct": 0.0,
+            "benign_fp_win": 0,
+            "benign_ep": 0,
+            "combined_far_pct": 0.0,
+            "combined_fp_win": 0,
+            "total_clean_win": 6857,
+            "total_ep": 0,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.05515772255665554,
+            "fp_windows": 58,
+            "clean_windows": 105153,
+            "fa_episodes": 6,
+            "mean_ttd_s": 8.800526315789472,
+            "med_ttd_s": 6.3500000000000005,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 13,
+              "103": 0,
+              "104": 0,
+              "105": 3,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 2,
+              "112": 0,
+              "113": 0,
+              "114": 3,
+              "115": 0,
+              "116": 35,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 2,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.608044901777362,
+            "pre_attack_fp_win": 13,
+            "pre_attack_ep": 1,
+            "benign_far_pct": 3.0938758211485484,
+            "benign_fp_win": 146,
+            "benign_ep": 11,
+            "combined_far_pct": 2.3187983082980894,
+            "combined_fp_win": 159,
+            "total_clean_win": 6857,
+            "total_ep": 12,
+            "live_detected": true,
+            "live_ttd_s": 2.25
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.08463857426797143,
+            "fp_windows": 89,
+            "clean_windows": 105153,
+            "fa_episodes": 6,
+            "mean_ttd_s": 8.918947368421053,
+            "med_ttd_s": 7.3500000000000005,
+            "per_sortie_fp": {
+              "101": 8,
+              "102": 29,
+              "103": 15,
+              "104": 0,
+              "105": 0,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 12,
+              "115": 0,
+              "116": 20,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 5,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 2.6192703461178675,
+            "pre_attack_fp_win": 56,
+            "pre_attack_ep": 3,
+            "benign_far_pct": 3.6448400084763724,
+            "benign_fp_win": 172,
+            "benign_ep": 8,
+            "combined_far_pct": 3.3250692722765054,
+            "combined_fp_win": 228,
+            "total_clean_win": 6857,
+            "total_ep": 11,
+            "live_detected": true,
+            "live_ttd_s": 1.4000000000000001
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.01806890911338716,
+            "fp_windows": 19,
+            "clean_windows": 105153,
+            "fa_episodes": 4,
+            "mean_ttd_s": 10.143157894736843,
+            "med_ttd_s": 8.1,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 10,
+              "103": 0,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 6,
+              "117": 1,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "pre_attack_ep": 0,
+            "benign_far_pct": 0.2331002331002331,
+            "benign_fp_win": 11,
+            "benign_ep": 1,
+            "combined_far_pct": 0.16042000875018228,
+            "combined_fp_win": 11,
+            "total_clean_win": 6857,
+            "total_ep": 1,
+            "live_detected": true,
+            "live_ttd_s": 1.8
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            98.10526315789474,
+            2.526315789473683
+          ],
+          "detected": [
+            93.2,
+            2.4
+          ],
+          "far_pct": [
+            0.048881154127794736,
+            0.02648210067814851
+          ],
+          "fp_windows": [
+            51.4,
+            27.846723326093503
+          ],
+          "fa_episodes": [
+            4.8,
+            1.6
+          ],
+          "mean_ttd_s": [
+            9.941019232252591,
+            1.274539494495213
+          ],
+          "med_ttd_s": [
+            7.785000000000001,
+            0.9216289925995165
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            0.6454630495790459,
+            1.0146115519518242
+          ],
+          "pre_attack_fp_win": [
+            13.8,
+            21.69239498073
+          ],
+          "benign_far_pct": [
+            1.4367450731087095,
+            1.5896531401446827
+          ],
+          "benign_fp_win": [
+            67.8,
+            75.01573168342757
+          ],
+          "benign_ep": [
+            4.6,
+            4.223742416388575
+          ],
+          "combined_far_pct": [
+            1.1900247921831704,
+            1.3710666691621352
+          ],
+          "combined_fp_win": [
+            81.6,
+            94.01404150444763
+          ],
+          "total_ep": [
+            5.4,
+            5.083306010855534
+          ],
+          "live_ttd_s": [
+            1.7700000000000002,
+            0.37363083384538803
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    },
+    "without_mad": {
+      "name": "without_mad",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.07037364602056051,
+            "fp_windows": 74,
+            "clean_windows": 105153,
+            "fa_episodes": 4,
+            "mean_ttd_s": 8.359473684210528,
+            "med_ttd_s": 6.45,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 11,
+              "103": 0,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 61,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 4.724041159962582,
+            "pre_attack_fp_win": 101,
+            "pre_attack_ep": 3,
+            "benign_far_pct": 2.627675354948082,
+            "benign_fp_win": 124,
+            "benign_ep": 7,
+            "combined_far_pct": 3.281318360799183,
+            "combined_fp_win": 225,
+            "total_clean_win": 6857,
+            "total_ep": 10,
+            "live_detected": true,
+            "live_ttd_s": 1.9000000000000001
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.077981607752513,
+            "fp_windows": 82,
+            "clean_windows": 105153,
+            "fa_episodes": 8,
+            "mean_ttd_s": 6.76157894736842,
+            "med_ttd_s": 5.75,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 12,
+              "103": 23,
+              "104": 4,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 33,
+              "117": 0,
+              "118": 0,
+              "119": 8,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 4.864359214218896,
+            "pre_attack_fp_win": 104,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 6.738715829624921,
+            "benign_fp_win": 318,
+            "benign_ep": 9,
+            "combined_far_pct": 6.1542948811433575,
+            "combined_fp_win": 422,
+            "total_clean_win": 6857,
+            "total_ep": 13,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.10651146424733485,
+            "fp_windows": 112,
+            "clean_windows": 105153,
+            "fa_episodes": 11,
+            "mean_ttd_s": 6.7505263157894735,
+            "med_ttd_s": 5.75,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 0,
+              "103": 7,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 8,
+              "108": 0,
+              "109": 0,
+              "110": 31,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 49,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 15,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 6.26753975678204,
+            "pre_attack_fp_win": 134,
+            "pre_attack_ep": 6,
+            "benign_far_pct": 2.458147912693367,
+            "benign_fp_win": 116,
+            "benign_ep": 6,
+            "combined_far_pct": 3.6459092897768706,
+            "combined_fp_win": 250,
+            "total_clean_win": 6857,
+            "total_ep": 12,
+            "live_detected": true,
+            "live_ttd_s": 1.5
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.14835525377307351,
+            "fp_windows": 156,
+            "clean_windows": 105153,
+            "fa_episodes": 10,
+            "mean_ttd_s": 5.941578947368422,
+            "med_ttd_s": 4.55,
+            "per_sortie_fp": {
+              "101": 15,
+              "102": 29,
+              "103": 0,
+              "104": 16,
+              "105": 0,
+              "106": 0,
+              "107": 26,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 52,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 8,
+              "124": 7,
+              "125": 2,
+              "126": 1,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 18.896164639850326,
+            "pre_attack_fp_win": 404,
+            "pre_attack_ep": 10,
+            "benign_far_pct": 11.909302818393726,
+            "benign_fp_win": 562,
+            "benign_ep": 23,
+            "combined_far_pct": 14.087793495697825,
+            "combined_fp_win": 966,
+            "total_clean_win": 6857,
+            "total_ep": 33,
+            "live_detected": true,
+            "live_ttd_s": 1.4500000000000002
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.11126644032980514,
+            "fp_windows": 117,
+            "clean_windows": 105153,
+            "fa_episodes": 20,
+            "mean_ttd_s": 6.101578947368422,
+            "med_ttd_s": 4.75,
+            "per_sortie_fp": {
+              "101": 2,
+              "102": 26,
+              "103": 7,
+              "104": 34,
+              "105": 3,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 1,
+              "113": 1,
+              "114": 0,
+              "115": 7,
+              "116": 0,
+              "117": 13,
+              "118": 0,
+              "119": 2,
+              "120": 0,
+              "121": 2,
+              "122": 0,
+              "123": 4,
+              "124": 8,
+              "125": 0,
+              "126": 7,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 15.57530402245089,
+            "pre_attack_fp_win": 333,
+            "pre_attack_ep": 10,
+            "benign_far_pct": 7.586353040898495,
+            "benign_fp_win": 358,
+            "benign_ep": 16,
+            "combined_far_pct": 10.07729327694327,
+            "combined_fp_win": 691,
+            "total_clean_win": 6857,
+            "total_ep": 26,
+            "live_detected": true,
+            "live_ttd_s": 1.6500000000000001
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "detected": [
+            95.0,
+            0.0
+          ],
+          "far_pct": [
+            0.1028976824246574,
+            0.027669875467432534
+          ],
+          "fp_windows": [
+            108.2,
+            29.09570415026933
+          ],
+          "fa_episodes": [
+            10.6,
+            5.276362383309168
+          ],
+          "mean_ttd_s": [
+            6.782947368421053,
+            0.8554655695702909
+          ],
+          "med_ttd_s": [
+            5.45,
+            0.7042726744663604
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            10.065481758652947,
+            5.9723718633060505
+          ],
+          "pre_attack_fp_win": [
+            215.2,
+            127.68931043748336
+          ],
+          "benign_far_pct": [
+            6.264038991311717,
+            3.508583293071456
+          ],
+          "benign_fp_win": [
+            295.6,
+            165.57004560004205
+          ],
+          "benign_ep": [
+            12.2,
+            6.43117407632541
+          ],
+          "combined_far_pct": [
+            7.449321860872101,
+            4.11073800310561
+          ],
+          "combined_fp_win": [
+            510.8,
+            281.87330487295173
+          ],
+          "total_ep": [
+            18.8,
+            9.064215354899728
+          ],
+          "live_ttd_s": [
+            1.56,
+            0.20346989949375807
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    },
+    "gate_branches_1_2": {
+      "name": "gate_branches_1_2",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 80.0,
+            "detected": 76,
+            "total_attacks": 95,
+            "far_pct": 0.05515772255665554,
+            "fp_windows": 58,
+            "clean_windows": 105153,
+            "fa_episodes": 8,
+            "mean_ttd_s": 9.104605263157897,
+            "med_ttd_s": 6.95,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 18,
+              "103": 0,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 2,
+              "114": 0,
+              "115": 0,
+              "116": 32,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 4,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "pre_attack_ep": 0,
+            "benign_far_pct": 1.3350286077558804,
+            "benign_fp_win": 63,
+            "benign_ep": 3,
+            "combined_far_pct": 0.9187691410237713,
+            "combined_fp_win": 63,
+            "total_clean_win": 6857,
+            "total_ep": 3,
+            "live_detected": true,
+            "live_ttd_s": 1.9000000000000001
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 78.94736842105263,
+            "detected": 75,
+            "total_attacks": 95,
+            "far_pct": 0.08368757905147738,
+            "fp_windows": 88,
+            "clean_windows": 105153,
+            "fa_episodes": 12,
+            "mean_ttd_s": 8.882000000000001,
+            "med_ttd_s": 7.15,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 0,
+              "103": 6,
+              "104": 28,
+              "105": 0,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 6,
+              "111": 0,
+              "112": 0,
+              "113": 3,
+              "114": 0,
+              "115": 0,
+              "116": 28,
+              "117": 0,
+              "118": 0,
+              "119": 1,
+              "120": 0,
+              "121": 2,
+              "122": 5,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 9,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 1.0757717492984098,
+            "pre_attack_fp_win": 23,
+            "pre_attack_ep": 2,
+            "benign_far_pct": 3.835558381012927,
+            "benign_fp_win": 181,
+            "benign_ep": 7,
+            "combined_far_pct": 2.975061980457926,
+            "combined_fp_win": 204,
+            "total_clean_win": 6857,
+            "total_ep": 9,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 82.10526315789474,
+            "detected": 78,
+            "total_attacks": 95,
+            "far_pct": 0.13504132074215666,
+            "fp_windows": 142,
+            "clean_windows": 105153,
+            "fa_episodes": 15,
+            "mean_ttd_s": 9.844871794871796,
+            "med_ttd_s": 7.175000000000001,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 0,
+              "103": 36,
+              "104": 16,
+              "105": 0,
+              "106": 0,
+              "107": 8,
+              "108": 0,
+              "109": 0,
+              "110": 20,
+              "111": 0,
+              "112": 0,
+              "113": 2,
+              "114": 3,
+              "115": 5,
+              "116": 31,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 2,
+              "124": 19,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.9354536950420954,
+            "pre_attack_fp_win": 20,
+            "pre_attack_ep": 1,
+            "benign_far_pct": 1.0383555838101293,
+            "benign_fp_win": 49,
+            "benign_ep": 4,
+            "combined_far_pct": 1.0062709639784162,
+            "combined_fp_win": 69,
+            "total_clean_win": 6857,
+            "total_ep": 5,
+            "live_detected": true,
+            "live_ttd_s": 1.5
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 84.21052631578947,
+            "detected": 80,
+            "total_attacks": 95,
+            "far_pct": 0.07607961731952488,
+            "fp_windows": 80,
+            "clean_windows": 105153,
+            "fa_episodes": 10,
+            "mean_ttd_s": 9.408750000000001,
+            "med_ttd_s": 7.25,
+            "per_sortie_fp": {
+              "101": 12,
+              "102": 0,
+              "103": 0,
+              "104": 0,
+              "105": 0,
+              "106": 0,
+              "107": 26,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 0,
+              "112": 0,
+              "113": 3,
+              "114": 13,
+              "115": 0,
+              "116": 22,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 2,
+              "124": 2,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 4.864359214218896,
+            "pre_attack_fp_win": 104,
+            "pre_attack_ep": 6,
+            "benign_far_pct": 5.975842339478703,
+            "benign_fp_win": 282,
+            "benign_ep": 11,
+            "combined_far_pct": 5.629283943415488,
+            "combined_fp_win": 386,
+            "total_clean_win": 6857,
+            "total_ep": 17,
+            "live_detected": true,
+            "live_ttd_s": 1.4500000000000002
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 86.31578947368422,
+            "detected": 82,
+            "total_attacks": 95,
+            "far_pct": 0.1369433111751448,
+            "fp_windows": 144,
+            "clean_windows": 105153,
+            "fa_episodes": 21,
+            "mean_ttd_s": 8.399390243902438,
+            "med_ttd_s": 6.45,
+            "per_sortie_fp": {
+              "101": 5,
+              "102": 0,
+              "103": 4,
+              "104": 38,
+              "105": 0,
+              "106": 0,
+              "107": 3,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 7,
+              "112": 0,
+              "113": 4,
+              "114": 0,
+              "115": 9,
+              "116": 5,
+              "117": 23,
+              "118": 0,
+              "119": 15,
+              "120": 2,
+              "121": 6,
+              "122": 0,
+              "123": 0,
+              "124": 12,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 11,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 5.144995322731525,
+            "pre_attack_fp_win": 110,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 2.2462386098749736,
+            "benign_fp_win": 106,
+            "benign_ep": 8,
+            "combined_far_pct": 3.1500656263672164,
+            "combined_fp_win": 216,
+            "total_clean_win": 6857,
+            "total_ep": 12,
+            "live_detected": true,
+            "live_ttd_s": 1.6500000000000001
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            82.3157894736842,
+            2.6960523104980436
+          ],
+          "detected": [
+            78.2,
+            2.5612496949731396
+          ],
+          "far_pct": [
+            0.09738191016899186,
+            0.032886289116317725
+          ],
+          "fp_windows": [
+            102.4,
+            34.58091959448158
+          ],
+          "fa_episodes": [
+            13.2,
+            4.534313619501853
+          ],
+          "mean_ttd_s": [
+            9.127923460386427,
+            0.4867568579657833
+          ],
+          "med_ttd_s": [
+            6.995,
+            0.29000000000000004
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            2.4041159962581853,
+            2.1571489188611706
+          ],
+          "pre_attack_fp_win": [
+            51.4,
+            46.119843885251825
+          ],
+          "benign_far_pct": [
+            2.8862047043865227,
+            1.8263287424119274
+          ],
+          "benign_fp_win": [
+            136.2,
+            86.18445335441886
+          ],
+          "benign_ep": [
+            6.6,
+            2.8705400188814645
+          ],
+          "combined_far_pct": [
+            2.7358903310485636,
+            1.7259190840477119
+          ],
+          "combined_fp_win": [
+            187.6,
+            118.3462715931516
+          ],
+          "total_ep": [
+            9.2,
+            4.995998398718719
+          ],
+          "live_ttd_s": [
+            1.56,
+            0.20346989949375807
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    },
+    "full_3branch_ref": {
+      "name": "full_3branch_ref",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.09034454556693579,
+            "fp_windows": 95,
+            "clean_windows": 105153,
+            "fa_episodes": 11,
+            "mean_ttd_s": 7.492105263157896,
+            "med_ttd_s": 5.2,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 22,
+              "103": 0,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 1,
+              "110": 0,
+              "111": 2,
+              "112": 0,
+              "113": 2,
+              "114": 0,
+              "115": 0,
+              "116": 61,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 4,
+              "122": 0,
+              "123": 0,
+              "124": 1,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "pre_attack_ep": 0,
+            "benign_far_pct": 3.199830472557745,
+            "benign_fp_win": 151,
+            "benign_ep": 6,
+            "combined_far_pct": 2.20212921102523,
+            "combined_fp_win": 151,
+            "total_clean_win": 6857,
+            "total_ep": 6,
+            "live_detected": true,
+            "live_ttd_s": 1.9000000000000001
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 98.94736842105263,
+            "detected": 94,
+            "total_attacks": 95,
+            "far_pct": 0.15311022985554382,
+            "fp_windows": 161,
+            "clean_windows": 105153,
+            "fa_episodes": 17,
+            "mean_ttd_s": 6.798936170212766,
+            "med_ttd_s": 4.55,
+            "per_sortie_fp": {
+              "101": 2,
+              "102": 12,
+              "103": 38,
+              "104": 28,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 6,
+              "111": 1,
+              "112": 0,
+              "113": 3,
+              "114": 0,
+              "115": 0,
+              "116": 44,
+              "117": 0,
+              "118": 0,
+              "119": 1,
+              "120": 0,
+              "121": 10,
+              "122": 5,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 9,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 2.8999064546304956,
+            "pre_attack_fp_win": 62,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 7.798262343716889,
+            "benign_fp_win": 368,
+            "benign_ep": 10,
+            "combined_far_pct": 6.2709639784162166,
+            "combined_fp_win": 430,
+            "total_clean_win": 6857,
+            "total_ep": 14,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.2130229284946697,
+            "fp_windows": 224,
+            "clean_windows": 105153,
+            "fa_episodes": 18,
+            "mean_ttd_s": 7.167894736842107,
+            "med_ttd_s": 4.75,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 0,
+              "103": 41,
+              "104": 16,
+              "105": 2,
+              "106": 0,
+              "107": 8,
+              "108": 0,
+              "109": 0,
+              "110": 42,
+              "111": 2,
+              "112": 0,
+              "113": 2,
+              "114": 3,
+              "115": 5,
+              "116": 70,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 2,
+              "124": 31,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 2.385406922357343,
+            "pre_attack_fp_win": 51,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 3.2210214028395847,
+            "benign_fp_win": 152,
+            "benign_ep": 7,
+            "combined_far_pct": 2.9604783432988184,
+            "combined_fp_win": 203,
+            "total_clean_win": 6857,
+            "total_ep": 11,
+            "live_detected": true,
+            "live_ttd_s": 1.5
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.1588162011545082,
+            "fp_windows": 167,
+            "clean_windows": 105153,
+            "fa_episodes": 19,
+            "mean_ttd_s": 5.9836842105263175,
+            "med_ttd_s": 4.3500000000000005,
+            "per_sortie_fp": {
+              "101": 14,
+              "102": 29,
+              "103": 0,
+              "104": 0,
+              "105": 0,
+              "106": 0,
+              "107": 26,
+              "108": 0,
+              "109": 0,
+              "110": 2,
+              "111": 2,
+              "112": 0,
+              "113": 5,
+              "114": 19,
+              "115": 0,
+              "116": 54,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 8,
+              "124": 3,
+              "125": 4,
+              "126": 1,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 9.869036482694106,
+            "pre_attack_fp_win": 211,
+            "pre_attack_ep": 10,
+            "benign_far_pct": 13.265522356431447,
+            "benign_fp_win": 626,
+            "benign_ep": 22,
+            "combined_far_pct": 12.206504302172961,
+            "combined_fp_win": 837,
+            "total_clean_win": 6857,
+            "total_ep": 32,
+            "live_detected": true,
+            "live_ttd_s": 1.4500000000000002
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.22538586630909246,
+            "fp_windows": 237,
+            "clean_windows": 105153,
+            "fa_episodes": 33,
+            "mean_ttd_s": 5.480526315789473,
+            "med_ttd_s": 3.95,
+            "per_sortie_fp": {
+              "101": 5,
+              "102": 28,
+              "103": 11,
+              "104": 47,
+              "105": 3,
+              "106": 0,
+              "107": 3,
+              "108": 0,
+              "109": 10,
+              "110": 0,
+              "111": 9,
+              "112": 2,
+              "113": 4,
+              "114": 0,
+              "115": 9,
+              "116": 5,
+              "117": 23,
+              "118": 0,
+              "119": 17,
+              "120": 5,
+              "121": 6,
+              "122": 0,
+              "123": 8,
+              "124": 18,
+              "125": 11,
+              "126": 2,
+              "127": 0,
+              "128": 11,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 8.886810102899906,
+            "pre_attack_fp_win": 190,
+            "pre_attack_ep": 7,
+            "benign_far_pct": 6.844670481034118,
+            "benign_fp_win": 323,
+            "benign_ep": 13,
+            "combined_far_pct": 7.481405862622139,
+            "combined_fp_win": 513,
+            "total_clean_win": 6857,
+            "total_ep": 20,
+            "live_detected": true,
+            "live_ttd_s": 1.6500000000000001
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            99.78947368421052,
+            0.42105263157894796
+          ],
+          "detected": [
+            94.8,
+            0.4
+          ],
+          "far_pct": [
+            0.16813595427614997,
+            0.04828359212786485
+          ],
+          "fp_windows": [
+            176.8,
+            50.771645630213726
+          ],
+          "fa_episodes": [
+            19.6,
+            7.255342858886822
+          ],
+          "mean_ttd_s": [
+            6.584629339305712,
+            0.7469694810967141
+          ],
+          "med_ttd_s": [
+            4.5600000000000005,
+            0.41521078984053383
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            4.808231992516371,
+            3.8698171549389593
+          ],
+          "pre_attack_fp_win": [
+            102.8,
+            82.73669077259497
+          ],
+          "benign_far_pct": [
+            6.865861411315956,
+            3.702705019253553
+          ],
+          "benign_fp_win": [
+            324.0,
+            174.7306498585752
+          ],
+          "benign_ep": [
+            11.6,
+            5.748043145279966
+          ],
+          "combined_far_pct": [
+            6.224296339507073,
+            3.5832848240692186
+          ],
+          "combined_fp_win": [
+            426.8,
+            245.7058403864263
+          ],
+          "total_ep": [
+            16.6,
+            8.935323161475472
+          ],
+          "live_ttd_s": [
+            1.56,
+            0.20346989949375807
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    },
+    "full_kineshield": {
+      "name": "full_kineshield",
+      "runs": [
+        {
+          "seed": 42,
+          "sim": {
+            "recall_pct": 98.94736842105263,
+            "detected": 94,
+            "total_attacks": 95,
+            "far_pct": 0.07607961731952488,
+            "fp_windows": 80,
+            "clean_windows": 105153,
+            "fa_episodes": 8,
+            "mean_ttd_s": 7.859574468085109,
+            "med_ttd_s": 5.800000000000001,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 12,
+              "103": 0,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 1,
+              "110": 0,
+              "111": 2,
+              "112": 0,
+              "113": 2,
+              "114": 0,
+              "115": 0,
+              "116": 61,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 0.0,
+            "pre_attack_fp_win": 0,
+            "pre_attack_ep": 0,
+            "benign_far_pct": 2.458147912693367,
+            "benign_fp_win": 116,
+            "benign_ep": 5,
+            "combined_far_pct": 1.691701910456468,
+            "combined_fp_win": 116,
+            "total_clean_win": 6857,
+            "total_ep": 5,
+            "live_detected": true,
+            "live_ttd_s": 1.9000000000000001
+          }
+        },
+        {
+          "seed": 43,
+          "sim": {
+            "recall_pct": 98.94736842105263,
+            "detected": 94,
+            "total_attacks": 95,
+            "far_pct": 0.0855895694844655,
+            "fp_windows": 90,
+            "clean_windows": 105153,
+            "fa_episodes": 9,
+            "mean_ttd_s": 7.175000000000002,
+            "med_ttd_s": 5.025,
+            "per_sortie_fp": {
+              "101": 2,
+              "102": 12,
+              "103": 36,
+              "104": 4,
+              "105": 2,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 1,
+              "112": 0,
+              "113": 0,
+              "114": 0,
+              "115": 0,
+              "116": 33,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 0,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 2.245088868101029,
+            "pre_attack_fp_win": 48,
+            "pre_attack_ep": 3,
+            "benign_far_pct": 6.166560712015257,
+            "benign_fp_win": 291,
+            "benign_ep": 8,
+            "combined_far_pct": 4.943852996937436,
+            "combined_fp_win": 339,
+            "total_clean_win": 6857,
+            "total_ep": 11,
+            "live_detected": true,
+            "live_ttd_s": 1.3
+          }
+        },
+        {
+          "seed": 44,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.10556046903084078,
+            "fp_windows": 111,
+            "clean_windows": 105153,
+            "fa_episodes": 12,
+            "mean_ttd_s": 7.228947368421055,
+            "med_ttd_s": 5.0,
+            "per_sortie_fp": {
+              "101": 0,
+              "102": 0,
+              "103": 7,
+              "104": 0,
+              "105": 2,
+              "106": 0,
+              "107": 8,
+              "108": 0,
+              "109": 0,
+              "110": 31,
+              "111": 2,
+              "112": 0,
+              "113": 2,
+              "114": 0,
+              "115": 0,
+              "116": 48,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 0,
+              "124": 11,
+              "125": 0,
+              "126": 0,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 1.9644527595884003,
+            "pre_attack_fp_win": 42,
+            "pre_attack_ep": 4,
+            "benign_far_pct": 2.458147912693367,
+            "benign_fp_win": 116,
+            "benign_ep": 6,
+            "combined_far_pct": 2.304214671138982,
+            "combined_fp_win": 158,
+            "total_clean_win": 6857,
+            "total_ep": 10,
+            "live_detected": true,
+            "live_ttd_s": 1.5
+          }
+        },
+        {
+          "seed": 45,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.13599231595865072,
+            "fp_windows": 143,
+            "clean_windows": 105153,
+            "fa_episodes": 13,
+            "mean_ttd_s": 6.052105263157896,
+            "med_ttd_s": 4.3500000000000005,
+            "per_sortie_fp": {
+              "101": 12,
+              "102": 29,
+              "103": 0,
+              "104": 0,
+              "105": 0,
+              "106": 0,
+              "107": 26,
+              "108": 0,
+              "109": 0,
+              "110": 0,
+              "111": 2,
+              "112": 0,
+              "113": 3,
+              "114": 6,
+              "115": 0,
+              "116": 52,
+              "117": 0,
+              "118": 0,
+              "119": 0,
+              "120": 0,
+              "121": 0,
+              "122": 0,
+              "123": 8,
+              "124": 2,
+              "125": 2,
+              "126": 1,
+              "127": 0,
+              "128": 0,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 8.23199251637044,
+            "pre_attack_fp_win": 176,
+            "pre_attack_ep": 8,
+            "benign_far_pct": 11.061665607120153,
+            "benign_fp_win": 522,
+            "benign_ep": 21,
+            "combined_far_pct": 10.179378737057023,
+            "combined_fp_win": 698,
+            "total_clean_win": 6857,
+            "total_ep": 29,
+            "live_detected": true,
+            "live_ttd_s": 1.4500000000000002
+          }
+        },
+        {
+          "seed": 46,
+          "sim": {
+            "recall_pct": 100.0,
+            "detected": 95,
+            "total_attacks": 95,
+            "far_pct": 0.10936444989681701,
+            "fp_windows": 115,
+            "clean_windows": 105153,
+            "fa_episodes": 25,
+            "mean_ttd_s": 5.770000000000002,
+            "med_ttd_s": 3.95,
+            "per_sortie_fp": {
+              "101": 2,
+              "102": 26,
+              "103": 7,
+              "104": 12,
+              "105": 3,
+              "106": 0,
+              "107": 0,
+              "108": 0,
+              "109": 10,
+              "110": 0,
+              "111": 2,
+              "112": 1,
+              "113": 3,
+              "114": 0,
+              "115": 7,
+              "116": 0,
+              "117": 13,
+              "118": 0,
+              "119": 2,
+              "120": 5,
+              "121": 2,
+              "122": 0,
+              "123": 4,
+              "124": 4,
+              "125": 7,
+              "126": 2,
+              "127": 0,
+              "128": 3,
+              "129": 0
+            }
+          },
+          "phys": {
+            "pre_attack_far_pct": 6.735266604303088,
+            "pre_attack_fp_win": 144,
+            "pre_attack_ep": 7,
+            "benign_far_pct": 5.7003602458147915,
+            "benign_fp_win": 269,
+            "benign_ep": 11,
+            "combined_far_pct": 6.02304214671139,
+            "combined_fp_win": 413,
+            "total_clean_win": 6857,
+            "total_ep": 18,
+            "live_detected": true,
+            "live_ttd_s": 1.6500000000000001
+          }
+        }
+      ],
+      "summary": {
+        "sim": {
+          "recall_pct": [
+            99.57894736842105,
+            0.5156820511122487
+          ],
+          "detected": [
+            94.6,
+            0.4898979485566356
+          ],
+          "far_pct": [
+            0.10251728433805977,
+            0.020795288691482477
+          ],
+          "fp_windows": [
+            107.8,
+            21.866869917754578
+          ],
+          "fa_episodes": [
+            13.4,
+            6.086049621881176
+          ],
+          "mean_ttd_s": [
+            6.817125419932813,
+            0.7830835250022733
+          ],
+          "med_ttd_s": [
+            4.825,
+            0.6344288770224762
+          ]
+        },
+        "phys": {
+          "pre_attack_far_pct": [
+            3.8353601496725913,
+            3.1138104727957416
+          ],
+          "pre_attack_fp_win": [
+            82.0,
+            66.57326790837296
+          ],
+          "benign_far_pct": [
+            5.568976478067387,
+            3.1590666724777736
+          ],
+          "benign_fp_win": [
+            262.8,
+            149.07635627422613
+          ],
+          "benign_ep": [
+            10.2,
+            5.775811631277461
+          ],
+          "combined_far_pct": [
+            5.02843809246026,
+            3.035911164209024
+          ],
+          "combined_fp_win": [
+            344.8,
+            208.17242852981275
+          ],
+          "total_ep": [
+            14.6,
+            8.309031231136395
+          ],
+          "live_ttd_s": [
+            1.56,
+            0.20346989949375807
+          ]
+        },
+        "phys_detected_count": 5
+      }
+    }
+  },
+  "wo_c10_c12": {
+    "name": "wo_c10_c12",
+    "runs": [
+      {
+        "seed": 42,
+        "sim": {
+          "recall_pct": 100.0,
+          "detected": 95,
+          "total_attacks": 95,
+          "far_pct": 0.1930520289482944,
+          "fp_windows": 203,
+          "clean_windows": 105153,
+          "fa_episodes": 14,
+          "mean_ttd_s": 7.163684210526318,
+          "med_ttd_s": 4.75,
+          "per_sortie_fp": {
+            "101": 0,
+            "102": 54,
+            "103": 39,
+            "104": 0,
+            "105": 4,
+            "106": 0,
+            "107": 1,
+            "108": 0,
+            "109": 0,
+            "110": 32,
+            "111": 0,
+            "112": 0,
+            "113": 4,
+            "114": 0,
+            "115": 0,
+            "116": 41,
+            "117": 0,
+            "118": 0,
+            "119": 0,
+            "120": 0,
+            "121": 0,
+            "122": 0,
+            "123": 0,
+            "124": 28,
+            "125": 0,
+            "126": 0,
+            "127": 0,
+            "128": 0,
+            "129": 0
+          }
+        },
+        "phys": {
+          "pre_attack_far_pct": 3.0402245088868103,
+          "pre_attack_fp_win": 65,
+          "pre_attack_ep": 2,
+          "benign_far_pct": 7.75588048315321,
+          "benign_fp_win": 366,
+          "benign_ep": 11,
+          "combined_far_pct": 6.285547615575325,
+          "combined_fp_win": 431,
+          "total_clean_win": 6857,
+          "total_ep": 13,
+          "live_detected": true,
+          "live_ttd_s": 2.8000000000000003
+        }
+      },
+      {
+        "seed": 43,
+        "sim": {
+          "recall_pct": 100.0,
+          "detected": 95,
+          "total_attacks": 95,
+          "far_pct": 0.11982539727825169,
+          "fp_windows": 126,
+          "clean_windows": 105153,
+          "fa_episodes": 10,
+          "mean_ttd_s": 7.623684210526317,
+          "med_ttd_s": 5.15,
+          "per_sortie_fp": {
+            "101": 0,
+            "102": 31,
+            "103": 22,
+            "104": 16,
+            "105": 2,
+            "106": 0,
+            "107": 9,
+            "108": 0,
+            "109": 0,
+            "110": 0,
+            "111": 0,
+            "112": 0,
+            "113": 2,
+            "114": 0,
+            "115": 41,
+            "116": 3,
+            "117": 0,
+            "118": 0,
+            "119": 0,
+            "120": 0,
+            "121": 0,
+            "122": 0,
+            "123": 0,
+            "124": 0,
+            "125": 0,
+            "126": 0,
+            "127": 0,
+            "128": 0,
+            "129": 0
+          }
+        },
+        "phys": {
+          "pre_attack_far_pct": 0.7483629560336763,
+          "pre_attack_fp_win": 16,
+          "pre_attack_ep": 1,
+          "benign_far_pct": 1.758847213392668,
+          "benign_fp_win": 83,
+          "benign_ep": 8,
+          "combined_far_pct": 1.4437800787516406,
+          "combined_fp_win": 99,
+          "total_clean_win": 6857,
+          "total_ep": 9,
+          "live_detected": true,
+          "live_ttd_s": 2.75
+        }
+      },
+      {
+        "seed": 44,
+        "sim": {
+          "recall_pct": 100.0,
+          "detected": 95,
+          "total_attacks": 95,
+          "far_pct": 0.1436002776906032,
+          "fp_windows": 151,
+          "clean_windows": 105153,
+          "fa_episodes": 12,
+          "mean_ttd_s": 7.13578947368421,
+          "med_ttd_s": 5.75,
+          "per_sortie_fp": {
+            "101": 1,
+            "102": 0,
+            "103": 29,
+            "104": 0,
+            "105": 0,
+            "106": 0,
+            "107": 0,
+            "108": 0,
+            "109": 0,
+            "110": 35,
+            "111": 0,
+            "112": 0,
+            "113": 5,
+            "114": 15,
+            "115": 0,
+            "116": 40,
+            "117": 0,
+            "118": 0,
+            "119": 0,
+            "120": 0,
+            "121": 6,
+            "122": 17,
+            "123": 3,
+            "124": 0,
+            "125": 0,
+            "126": 0,
+            "127": 0,
+            "128": 0,
+            "129": 0
+          }
+        },
+        "phys": {
+          "pre_attack_far_pct": 6.080449017773621,
+          "pre_attack_fp_win": 130,
+          "pre_attack_ep": 5,
+          "benign_far_pct": 6.971816062725153,
+          "benign_fp_win": 329,
+          "benign_ep": 11,
+          "combined_far_pct": 6.693889456030335,
+          "combined_fp_win": 459,
+          "total_clean_win": 6857,
+          "total_ep": 16,
+          "live_detected": true,
+          "live_ttd_s": 1.6500000000000001
+        }
+      },
+      {
+        "seed": 45,
+        "sim": {
+          "recall_pct": 98.94736842105263,
+          "detected": 94,
+          "total_attacks": 95,
+          "far_pct": 0.2472587562884559,
+          "fp_windows": 260,
+          "clean_windows": 105153,
+          "fa_episodes": 27,
+          "mean_ttd_s": 6.282446808510639,
+          "med_ttd_s": 4.65,
+          "per_sortie_fp": {
+            "101": 13,
+            "102": 46,
+            "103": 8,
+            "104": 2,
+            "105": 0,
+            "106": 23,
+            "107": 0,
+            "108": 0,
+            "109": 0,
+            "110": 25,
+            "111": 0,
+            "112": 5,
+            "113": 5,
+            "114": 2,
+            "115": 8,
+            "116": 62,
+            "117": 0,
+            "118": 0,
+            "119": 5,
+            "120": 9,
+            "121": 27,
+            "122": 0,
+            "123": 0,
+            "124": 6,
+            "125": 1,
+            "126": 13,
+            "127": 0,
+            "128": 0,
+            "129": 0
+          }
+        },
+        "phys": {
+          "pre_attack_far_pct": 7.998129092609915,
+          "pre_attack_fp_win": 171,
+          "pre_attack_ep": 8,
+          "benign_far_pct": 14.17673235855054,
+          "benign_fp_win": 669,
+          "benign_ep": 20,
+          "combined_far_pct": 12.250255213650284,
+          "combined_fp_win": 840,
+          "total_clean_win": 6857,
+          "total_ep": 28,
+          "live_detected": true,
+          "live_ttd_s": 1.25
+        }
+      },
+      {
+        "seed": 46,
+        "sim": {
+          "recall_pct": 100.0,
+          "detected": 95,
+          "total_attacks": 95,
+          "far_pct": 0.18449307199984785,
+          "fp_windows": 194,
+          "clean_windows": 105153,
+          "fa_episodes": 12,
+          "mean_ttd_s": 7.048947368421054,
+          "med_ttd_s": 5.15,
+          "per_sortie_fp": {
+            "101": 0,
+            "102": 30,
+            "103": 1,
+            "104": 0,
+            "105": 3,
+            "106": 0,
+            "107": 0,
+            "108": 0,
+            "109": 0,
+            "110": 38,
+            "111": 0,
+            "112": 0,
+            "113": 3,
+            "114": 0,
+            "115": 0,
+            "116": 95,
+            "117": 0,
+            "118": 0,
+            "119": 0,
+            "120": 0,
+            "121": 4,
+            "122": 3,
+            "123": 15,
+            "124": 2,
+            "125": 0,
+            "126": 0,
+            "127": 0,
+            "128": 0,
+            "129": 0
+          }
+        },
+        "phys": {
+          "pre_attack_far_pct": 1.8709073900841908,
+          "pre_attack_fp_win": 40,
+          "pre_attack_ep": 4,
+          "benign_far_pct": 5.8910786183513455,
+          "benign_fp_win": 278,
+          "benign_ep": 8,
+          "combined_far_pct": 4.637596616596179,
+          "combined_fp_win": 318,
+          "total_clean_win": 6857,
+          "total_ep": 12,
+          "live_detected": true,
+          "live_ttd_s": 2.2
+        }
+      }
+    ],
+    "summary": {
+      "sim": {
+        "recall_pct": [
+          99.78947368421052,
+          0.42105263157894796
+        ],
+        "detected": [
+          94.8,
+          0.4
+        ],
+        "far_pct": [
+          0.1776459064410906,
+          0.0438919064694934
+        ],
+        "fp_windows": [
+          186.8,
+          46.15365640986638
+        ],
+        "fa_episodes": [
+          15.0,
+          6.131883886702357
+        ],
+        "mean_ttd_s": [
+          7.050910414333709,
+          0.4332510524978928
+        ],
+        "med_ttd_s": [
+          5.090000000000001,
+          0.38781438859330625
+        ]
+      },
+      "phys": {
+        "pre_attack_far_pct": [
+          3.9476145930776427,
+          2.6954380350165956
+        ],
+        "pre_attack_fp_win": [
+          84.4,
+          57.628465188654815
+        ],
+        "benign_far_pct": [
+          7.310870947234582,
+          4.0073388281867395
+        ],
+        "benign_fp_win": [
+          345.0,
+          189.10631930213225
+        ],
+        "benign_ep": [
+          11.6,
+          4.409081537009721
+        ],
+        "combined_far_pct": [
+          6.2622137961207525,
+          3.518528465970503
+        ],
+        "combined_fp_win": [
+          429.4,
+          241.26549691159738
+        ],
+        "total_ep": [
+          15.6,
+          6.590902821313633
+        ],
+        "live_ttd_s": [
+          2.1300000000000003,
+          0.6071243694664217
+        ]
+      },
+      "phys_detected_count": 5,
+      "per_schedule": {
+        "Aggressive ramp": {
+          "events": 22,
+          "detected_per_seed": [
+            22,
+            22,
+            22,
+            21,
+            22
+          ],
+          "detected": [
+            21.8,
+            0.39999999999999997
+          ],
+          "recall_pct": [
+            99.0909090909091,
+            1.8181818181818188
+          ],
+          "mean_ttd_s": [
+            6.4214935064935075,
+            0.340639992741729
+          ]
+        },
+        "Medium ramp": {
+          "events": 12,
+          "detected_per_seed": [
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "detected": [
+            12.0,
+            0.0
+          ],
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "mean_ttd_s": [
+            7.418333333333334,
+            0.6380993914221623
+          ]
+        },
+        "Long-slow ramp": {
+          "events": 26,
+          "detected_per_seed": [
+            26,
+            26,
+            26,
+            26,
+            26
+          ],
+          "detected": [
+            26.0,
+            0.0
+          ],
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "mean_ttd_s": [
+            12.707307692307692,
+            1.549092786613656
+          ]
+        },
+        "Two-stage hybrid": {
+          "events": 11,
+          "detected_per_seed": [
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "detected": [
+            11.0,
+            0.0
+          ],
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "mean_ttd_s": [
+            9.42909090909091,
+            0.5225699367959997
+          ]
+        },
+        "Step spoofing": {
+          "events": 24,
+          "detected_per_seed": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "detected": [
+            24.0,
+            0.0
+          ],
+          "recall_pct": [
+            100.0,
+            0.0
+          ],
+          "mean_ttd_s": [
+            0.22833333333333336,
+            0.04254491091122938
+          ]
+        }
+      }
+    }
+  },
+  "paired_full_vs_fair_nokcr": [
+    {
+      "desc": "Sim Recall (%) [n=5]",
+      "n": 5,
+      "mean_diff": -0.42105263157894796,
+      "w2_p": 0.5,
+      "t2_p": 0.17780780835622137
+    },
+    {
+      "desc": "Sim FAR (%) [n=5]",
+      "n": 5,
+      "mean_diff": -0.3145892176162354,
+      "w2_p": 0.0625,
+      "t2_p": 0.0017003107339938987
+    },
+    {
+      "desc": "Sim Mean TTD (s) [n=5]",
+      "n": 5,
+      "mean_diff": -2.1259272116461343,
+      "w2_p": 0.0625,
+      "t2_p": 0.003868135656996397
+    },
+    {
+      "desc": "Phys Combined FAR (%) [n=5]",
+      "n": 5,
+      "mean_diff": -3.8675805745953027,
+      "w2_p": 0.3125,
+      "t2_p": 0.13323418407802348
+    },
+    {
+      "desc": "Sortie Mean FP Windows [n=29]",
+      "n": 29,
+      "mean_diff": -11.406896551724138,
+      "w2_p": 1.1671200851638836e-05,
+      "t2_p": 3.068708609252106e-05
+    }
+  ],
+  "paired_comparisons": {
+    "cnn_no_kcr": [
+      {
+        "desc": "Sim Recall (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.42105263157894796,
+        "w2_p": 0.5,
+        "t2_p": 0.17780780835622137
+      },
+      {
+        "desc": "Sim FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.3145892176162354,
+        "w2_p": 0.0625,
+        "t2_p": 0.0017003107339938987
+      },
+      {
+        "desc": "Sim Mean TTD (s) [n=5]",
+        "n": 5,
+        "mean_diff": -2.1259272116461343,
+        "w2_p": 0.0625,
+        "t2_p": 0.003868135656996397
+      },
+      {
+        "desc": "Phys Combined FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -3.8675805745953027,
+        "w2_p": 0.3125,
+        "t2_p": 0.13323418407802348
+      },
+      {
+        "desc": "Sortie Mean FP Windows [n=29]",
+        "n": 29,
+        "mean_diff": -11.406896551724138,
+        "w2_p": 1.1671200851638836e-05,
+        "t2_p": 3.068708609252106e-05
+      }
+    ],
+    "wo_c10_c12": [
+      {
+        "desc": "Sim Recall (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.21052631578947398,
+        "w2_p": 1.0,
+        "t2_p": 0.6213082950374971
+      },
+      {
+        "desc": "Sim FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.07512862210303084,
+        "w2_p": 0.0625,
+        "t2_p": 0.012643464716259647
+      },
+      {
+        "desc": "Sim Mean TTD (s) [n=5]",
+        "n": 5,
+        "mean_diff": -0.23378499440089479,
+        "w2_p": 0.625,
+        "t2_p": 0.5114578598803126
+      },
+      {
+        "desc": "Phys Combined FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -1.233775703660493,
+        "w2_p": 0.4375,
+        "t2_p": 0.48374453618551516
+      },
+      {
+        "desc": "Sortie Mean FP Windows [n=29]",
+        "n": 29,
+        "mean_diff": -2.7241379310344835,
+        "w2_p": 0.01911832013289492,
+        "t2_p": 0.013066908909720705
+      }
+    ],
+    "without_apl": [
+      {
+        "desc": "Sim Recall (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.42105263157894796,
+        "w2_p": 0.5,
+        "t2_p": 0.17780780835622137
+      },
+      {
+        "desc": "Sim FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.06409707759169972,
+        "w2_p": 0.125,
+        "t2_p": 0.14588581242516105
+      },
+      {
+        "desc": "Sim Mean TTD (s) [n=5]",
+        "n": 5,
+        "mean_diff": 0.07502015677491691,
+        "w2_p": 0.8125,
+        "t2_p": 0.8233855114524755
+      },
+      {
+        "desc": "Phys Combined FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": 0.6620971270234798,
+        "w2_p": 0.625,
+        "t2_p": 0.5081079660523616
+      },
+      {
+        "desc": "Sortie Mean FP Windows [n=29]",
+        "n": 29,
+        "mean_diff": -2.3241379310344823,
+        "w2_p": 0.059331738977628015,
+        "t2_p": 0.024107888142549907
+      }
+    ],
+    "focal_loss": [
+      {
+        "desc": "Sim Recall (%) [n=5]",
+        "n": 5,
+        "mean_diff": 1.473684210526315,
+        "w2_p": 0.5,
+        "t2_p": 0.2262452187420499
+      },
+      {
+        "desc": "Sim FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": 0.05363613021026503,
+        "w2_p": 0.0625,
+        "t2_p": 0.009976716503712397
+      },
+      {
+        "desc": "Sim Mean TTD (s) [n=5]",
+        "n": 5,
+        "mean_diff": -3.1238938123197784,
+        "w2_p": 0.0625,
+        "t2_p": 0.005178684511852508
+      },
+      {
+        "desc": "Phys Combined FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": 3.8384133002770895,
+        "w2_p": 0.125,
+        "t2_p": 0.04316475882069771
+      },
+      {
+        "desc": "Sortie Mean FP Windows [n=29]",
+        "n": 29,
+        "mean_diff": 1.9448275862068964,
+        "w2_p": 0.0030139105625926906,
+        "t2_p": 0.038590852200876206
+      }
+    ],
+    "without_mad": [
+      {
+        "desc": "Sim Recall (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.42105263157894796,
+        "w2_p": 0.5,
+        "t2_p": 0.17780780835622137
+      },
+      {
+        "desc": "Sim FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.00038039808659762474,
+        "w2_p": 1.0,
+        "t2_p": 0.9190273981791688
+      },
+      {
+        "desc": "Sim Mean TTD (s) [n=5]",
+        "n": 5,
+        "mean_diff": 0.03417805151175983,
+        "w2_p": 1.0,
+        "t2_p": 0.8698463141282553
+      },
+      {
+        "desc": "Phys Combined FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -2.4208837684118416,
+        "w2_p": 0.0625,
+        "t2_p": 0.019428284541767805
+      },
+      {
+        "desc": "Sortie Mean FP Windows [n=29]",
+        "n": 29,
+        "mean_diff": -0.013793103448275956,
+        "w2_p": 0.47755610290481443,
+        "t2_p": 0.9674333491213134
+      }
+    ],
+    "full_3branch_ref": [
+      {
+        "desc": "Sim Recall (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.21052631578947398,
+        "w2_p": 1.0,
+        "t2_p": 0.37390096630005887
+      },
+      {
+        "desc": "Sim FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -0.06561866993809022,
+        "w2_p": 0.0625,
+        "t2_p": 0.03502463068963718
+      },
+      {
+        "desc": "Sim Mean TTD (s) [n=5]",
+        "n": 5,
+        "mean_diff": 0.23249608062710098,
+        "w2_p": 0.0625,
+        "t2_p": 0.02952178547109469
+      },
+      {
+        "desc": "Phys Combined FAR (%) [n=5]",
+        "n": 5,
+        "mean_diff": -1.195858247046813,
+        "w2_p": 0.0625,
+        "t2_p": 0.012524187534022862
+      },
+      {
+        "desc": "Sortie Mean FP Windows [n=29]",
+        "n": 29,
+        "mean_diff": -2.3793103448275867,
+        "w2_p": 8.807368035275503e-05,
+        "t2_p": 0.0007413863267478896
+      }
+    ]
+  }
+}

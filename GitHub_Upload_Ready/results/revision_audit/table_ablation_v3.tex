@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Controlled 5-Seed Ablation (Seeds 42--46, 1-Branch Default) on Simulation Sorties 101--129 and Cross-Domain Holybro S500 Replay}
+\label{tab:ablation}
+\fittextwidth{%
+\begin{tabular}{llccccc}
+\toprule
+Variant & Mechanism / Gate Configuration & Sim Recall (\%) & Sim FAR (\%) & Sim TTD (s) & Sim FP Win / Ep & Phys.\ FAR (\%) \\
+\midrule
+KCR only / KCR + MAD & Static ($c_{15} {\ge} 0.25$) / adaptive physics (det.) & 100.00 / 88.42 & 10.3145 / 6.5438 & 2.144 / 7.260 & 10,846 / 6,881 w & 43.94 / 28.77 \\
+CNN w/o KCR (5 seeds) & 15-ch + CE + MAD ($c_{15}$ removed in/loss/gate$^{\dagger}$) & $100.00 \pm 0.00$ & $0.4171 \pm 0.0928$ & $8.943 \pm 0.286$ & $438.6 \pm 97.5$ / $31.8$ & $8.90 \pm 3.07$ \\
+w/o $c_{10}$--$c_{12}$ (5 seeds) & 13-ch + APL + MAD ($c_{10}$--$c_{12}$ removed) & $99.79 \pm 0.42$ & $0.1776 \pm 0.0439$ & $7.051 \pm 0.433$ & $186.8 \pm 46.2$ / $15.0$ & $6.26 \pm 3.52$ \\
+Without APL (5 seeds) & 16-ch + standard weighted CE + MAD & $100.00 \pm 0.00$ & $0.1666 \pm 0.0714$ & $6.742 \pm 0.420$ & $175.2 \pm 75.0$ / $16.8$ & $4.37 \pm 2.57$ \\
+Focal Loss ($\gamma{=}2$, 5 seeds) & 16-ch + class-weighted Focal~\cite{lin2017focal} + MAD & $98.11 \pm 2.53$ & $0.0489 \pm 0.0265$ & $9.941 \pm 1.275$ & $51.4 \pm 27.8$ / $4.8$ & $1.19 \pm 1.37$ \\
+Without MAD (5 seeds) & 16-ch + APL + Val-tuned fixed gates & $100.00 \pm 0.00$ & $0.1029 \pm 0.0277$ & $6.783 \pm 0.855$ & $108.2 \pm 29.1$ / $10.6$ & $7.45 \pm 4.11$ \\
+Gate: Branches $1 \vee 2$ & Branches $1 \vee 2$ without Branch~3 (5 seeds) & $82.32 \pm 2.70$ & $0.0974 \pm 0.0329$ & $9.128 \pm 0.487$ & $102.4 \pm 34.6$ / $13.2$ & $2.74 \pm 1.73$ \\
+Gate: Full 3-Branch Ref & Redundant 3-branch ramp gate (5 seeds) & $99.79 \pm 0.42$ & $0.1681 \pm 0.0483$ & $6.585 \pm 0.747$ & $176.8 \pm 50.8$ / $19.6$ & $6.22 \pm 3.58$ \\
+\textbf{Full KineShield (5 seeds)} & \textbf{16-ch + APL + MAD + 1-branch gate} & $99.58 \pm 0.52$ & $0.1025 \pm 0.0208$ & $6.817 \pm 0.783$ & $107.8 \pm 21.9$ / $13.4$ & $5.03 \pm 3.04$ \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize $^{\dagger}$\texttt{CNN w/o KCR} uses the identical 1-branch ramp gate and 2-frame step gate with only $c_{15} \ge k_{\text{gate}}$ removed.}
+\end{tabular}}
+\end{table*}
